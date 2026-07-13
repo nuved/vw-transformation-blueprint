@@ -29,3 +29,20 @@ with concrete deadlines keyed to the real negotiation calendar.
 
 Deliverable is bilingual: English and German (negotiation-grade vocabulary —
 Standortsicherung, Beschäftigungssicherung, Transformationsgesellschaft).
+
+## Method: both chairs
+
+Every proposal in the blueprint is written twice before it ships — once as VW
+management would attack it ("does this actually close the cost gap?") and once
+as the works council would attack it ("does this actually protect real people?").
+Only proposals that survive both chairs stay in.
+
+## License & authorship
+
+MIT License — see [LICENSE](LICENSE). Free to use, adapt, and redistribute:
+this blueprint is meant to be picked up, torn apart, and improved by anyone
+at the table.
+
+Authored by **Novid**, co-developed with **Claude Fable 5 (Anthropic)** —
+research, drafting, and verification were done in collaboration; errors that
+survived verification are ours jointly.
