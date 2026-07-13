@@ -10,20 +10,18 @@ public transition instruments, and the domain knowledge of its own workforce —
 converting plants instead of closing them, cutting cost-per-car instead of people —
 with concrete deadlines keyed to the real negotiation calendar.
 
-## Contents
+## The solution
+
+**[docs/BLUEPRINT.md](docs/BLUEPRINT.md)** — the full proposal: the standoff in numbers,
+the deal skeleton, four pillars (convert don't close · AI inside · the workforce engine ·
+people power), the honest job math, and a timeline keyed to real contractual and
+statutory deadlines.
 
 | Path | What it is |
 |---|---|
-| `docs/PLAN.md` | The approved working plan (phases, research questions, verification) |
-| `research/` | Research dossier — one file per question, every figure with a source URL |
-| `vw-transformation-blueprint.html` | Source of the published bilingual (EN/DE) web page |
-
-## Status
-
-- [x] News verified (July 2026 restructuring, protests, supervisory-board standoff)
-- [x] Deep research (24 confirmed claims, 1 refuted, gaps labeled)
-- [x] Blueprint synthesis (docs/BLUEPRINT.md)
-- [x] Bilingual artifact page published (vw-transformation-blueprint.html)
+| `docs/BLUEPRINT.md` | **The blueprint — start here** |
+| `research/` | Evidence base — one file per question, every figure with a source URL and verification vote |
+| `vw-transformation-blueprint.html` | Source of the bilingual (EN/DE) web page presenting the blueprint |
 
 ## Language
 
