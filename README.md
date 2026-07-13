@@ -21,9 +21,9 @@ with concrete deadlines keyed to the real negotiation calendar.
 ## Status
 
 - [x] News verified (July 2026 restructuring, protests, supervisory-board standoff)
-- [ ] Deep research (running: financial gap, conversion precedents, funding instruments, counter-case)
-- [ ] Blueprint synthesis (4 pillars + timeline + honest job-coverage math)
-- [ ] Bilingual artifact page published
+- [x] Deep research (24 confirmed claims, 1 refuted, gaps labeled)
+- [x] Blueprint synthesis (docs/BLUEPRINT.md)
+- [x] Bilingual artifact page published (vw-transformation-blueprint.html)
 
 ## Language
 

@@ -1,0 +1,486 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VW Transformation Blueprint &#8212; Smarter Than Layoffs</title>
+<style>
+  :root{
+    --paper:#F6F7F5; --card:#FFFFFF; --ink:#171A1E; --muted:#4A5560;
+    --line:#D9DED9; --blau:#10457A; --blau-soft:#E8EEF5;
+    --amber:#96650A; --amber-soft:#F6EFDD; --oxide:#99342B; --oxide-soft:#F4E5E2;
+    --press:#5A6470; --press-soft:#EAECEE;
+    --serif:Charter,'Iowan Old Style',Georgia,'Times New Roman',serif;
+    --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  html{background:var(--paper);}
+  body{margin:0;color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;
+       -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3,h4{font-family:var(--sans);line-height:1.15;text-wrap:balance;margin:0;}
+  p{margin:0 0 1em;}
+  a{color:var(--blau);}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blau);outline-offset:2px;}
+
+  /* language toggle */
+  html.de .en{display:none!important;}
+  html:not(.de) .de{display:none!important;}
+  .topbar{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;}
+  .wordmark{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .langsw{display:flex;border:1px solid var(--ink);}
+  .langsw button{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;
+    padding:6px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer;}
+  .langsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
+
+  /* hero */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--blau);margin-bottom:18px;}
+  .hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:-.015em;}
+  .stand{font-size:19px;max-width:66ch;margin-top:20px;color:var(--ink);}
+  .stand strong{font-family:var(--sans);font-size:.92em;}
+
+  /* provenance chips */
+  .chip{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:700;
+    letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border:1px solid;vertical-align:middle;white-space:nowrap;}
+  .chip.v{color:var(--blau);border-color:var(--blau);background:var(--blau-soft);}
+  .chip.t{color:var(--muted);border-color:var(--muted);background:var(--press-soft);}
+  .chip.p{color:var(--press);border-color:var(--press);background:var(--press-soft);border-style:dashed;}
+  .chip.h{color:var(--amber);border-color:var(--amber);background:var(--amber-soft);border-style:dashed;}
+  .chip.r{color:var(--oxide);border-color:var(--oxide);background:var(--oxide-soft);text-decoration:line-through;}
+  .legend{margin-top:28px;padding:14px 16px;background:var(--card);border:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;}
+  .legend .li{font-family:var(--sans);font-size:12.5px;color:var(--muted);display:flex;gap:7px;align-items:center;}
+
+  /* sections */
+  section{padding:44px 0 8px;}
+  .sechead{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:22px;}
+  .secnum{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--blau);letter-spacing:.06em;}
+  .sechead h2{font-size:clamp(21px,3vw,27px);font-weight:700;letter-spacing:-.01em;}
+  .prose{max-width:66ch;}
+
+  /* stat cards */
+  .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;}
+  .stat{background:var(--card);border:1px solid var(--line);padding:16px 16px 13px;display:flex;flex-direction:column;gap:6px;}
+  .stat .num{font-family:var(--sans);font-weight:700;font-size:26px;letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;line-height:1.1;}
+  .stat .lbl{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.4;}
+  .stat .src{margin-top:auto;padding-top:6px;}
+
+  .callout{border-left:4px solid var(--blau);background:var(--card);padding:18px 22px;margin:26px 0 10px;max-width:72ch;}
+  .callout p{margin:0;font-size:17.5px;}
+
+  /* deal skeleton */
+  .cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+  .col{background:var(--card);border:1px solid var(--line);padding:18px;}
+  .col h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--blau);margin-bottom:10px;}
+  .col ul{margin:0;padding-left:18px;font-size:15.5px;}
+  .col li{margin-bottom:7px;}
+
+  /* pillars */
+  .pillar{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blau);
+    padding:22px 24px 16px;margin-bottom:16px;}
+  .pillar h3{font-size:19px;margin-bottom:10px;}
+  .pillar .pnum{color:var(--blau);margin-right:8px;}
+  .pillar p{font-size:16px;max-width:72ch;}
+  .reach{font-family:var(--sans);font-size:13.5px;color:var(--ink);background:var(--amber-soft);
+    border:1px solid var(--amber);padding:8px 12px;margin:12px 0;max-width:72ch;box-sizing:border-box;}
+  .reach b{color:var(--amber);letter-spacing:.06em;font-size:11px;text-transform:uppercase;}
+  .chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0 6px;}
+  .chair{font-family:var(--sans);font-size:13.5px;line-height:1.5;padding:10px 12px;border:1px dashed var(--line);color:var(--muted);}
+  .chair b{color:var(--ink);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+
+  /* job math bar */
+  .bar{display:flex;height:64px;border:1px solid var(--ink);margin:18px 0 6px;}
+  .seg{position:relative;}
+  .seg.attr{background:repeating-linear-gradient(45deg,var(--amber-soft),var(--amber-soft) 6px,#EADFC2 6px,#EADFC2 12px);}
+  .seg.redep{background:repeating-linear-gradient(45deg,var(--blau-soft),var(--blau-soft) 6px,#D5E1EE 6px,#D5E1EE 12px);}
+  .seg.vol{background:repeating-linear-gradient(45deg,var(--press-soft),var(--press-soft) 6px,#DDE0E3 6px,#DDE0E3 12px);}
+  .seg.conv{background:var(--blau);}
+  .seg.gap{background:var(--paper);outline:1px dashed var(--oxide);outline-offset:-5px;}
+  .barkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px;margin:14px 0 4px;}
+  .bk{font-family:var(--sans);font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;line-height:1.45;}
+  .sw{flex:none;width:14px;height:14px;margin-top:2px;border:1px solid var(--line);}
+  .sw.attr{background:repeating-linear-gradient(45deg,var(--amber-soft),var(--amber-soft) 3px,#EADFC2 3px,#EADFC2 6px);}
+  .sw.redep{background:repeating-linear-gradient(45deg,var(--blau-soft),var(--blau-soft) 3px,#D5E1EE 3px,#D5E1EE 6px);}
+  .sw.vol{background:repeating-linear-gradient(45deg,var(--press-soft),var(--press-soft) 3px,#DDE0E3 3px,#DDE0E3 6px);}
+  .sw.conv{background:var(--blau);}
+  .sw.gap{background:var(--paper);border:1px dashed var(--oxide);}
+  .caption{font-family:var(--sans);font-size:13px;color:var(--muted);max-width:72ch;}
+
+  /* timeline */
+  .tl{list-style:none;margin:0;padding:0;}
+  .tl li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .tl .when{font-family:var(--sans);font-weight:700;font-size:14px;color:var(--blau);font-variant-numeric:tabular-nums;}
+  .tl .what{font-size:15.5px;max-width:66ch;}
+  .tl .what b{font-family:var(--sans);font-size:14.5px;}
+  @media (max-width:560px){.tl li{grid-template-columns:1fr;gap:4px;}}
+
+  /* unknowns */
+  .unk{counter-reset:u;list-style:none;margin:0;padding:0;max-width:72ch;}
+  .unk li{counter-increment:u;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--line);font-size:15.5px;}
+  .unk li::before{content:counter(u,decimal-leading-zero);position:absolute;left:0;top:12px;
+    font-family:var(--sans);font-weight:700;font-size:13px;color:var(--oxide);}
+
+  /* sources */
+  details{border:1px solid var(--line);background:var(--card);margin-bottom:10px;}
+  summary{cursor:pointer;font-family:var(--sans);font-weight:700;font-size:14px;padding:12px 16px;}
+  details ul{margin:0;padding:4px 20px 16px 36px;font-size:14px;line-height:1.7;}
+  details a{word-break:break-all;}
+
+  footer{margin-top:56px;border-top:2px solid var(--ink);padding:26px 0 60px;
+    font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.7;}
+  footer .wrap{display:flex;flex-direction:column;gap:10px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    .langsw button,.stat{transition:background-color .15s ease;}
+  }
+  @media print{.topbar{display:none;}}
+</style>
+
+<div class="topbar"><div class="wrap">
+  <span class="wordmark en">VW Transformation Blueprint &#183; July 2026</span>
+  <span class="wordmark de">VW-Transformations-Blaupause &#183; Juli 2026</span>
+  <div class="langsw" role="group" aria-label="Language / Sprache">
+    <button id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+    <button id="btn-de" aria-pressed="false" onclick="setLang('de')">DE</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow en">Volkswagen &#183; A negotiating document &#183; Not a manifesto</div>
+  <div class="eyebrow de">Volkswagen &#183; Eine Verhandlungsgrundlage &#183; Kein Manifest</div>
+  <h1 class="en">Smarter than layoffs.</h1>
+  <h1 class="de">Kl&#252;ger als K&#252;ndigungen.</h1>
+  <p class="stand en">Volkswagen is reportedly weighing up to 100,000 job cuts and four German plant closures. The workforce is in the streets. But both sides are bound into a contract neither can leave before 2031 &#8212; so the real question is not <em>whether</em> to negotiate, it is <em>which package both chairs can sign</em>. This is a candidate: convert plants instead of closing them, cut cost-per-car instead of people, let the law fund the transition &#8212; and put every number's evidence status on its sleeve.</p>
+  <p class="stand de">Volkswagen erw&#228;gt Berichten zufolge den Abbau von bis zu 100.000 Stellen und die Schlie&#223;ung von vier deutschen Werken. Die Belegschaft steht auf der Stra&#223;e. Doch beide Seiten sind in einen Tarifvertrag eingebunden, den vor 2031 niemand einseitig verlassen kann &#8212; die eigentliche Frage ist also nicht, <em>ob</em> verhandelt wird, sondern <em>welches Paket beide Seiten unterschreiben k&#246;nnen</em>. Dies ist ein Kandidat: Standorte umwidmen statt schlie&#223;en, Kosten pro Fahrzeug statt K&#246;pfe senken, die Transformation &#252;ber gesetzliche Instrumente finanzieren &#8212; und jede Zahl tr&#228;gt ihren Evidenz-Status sichtbar am Revers.</p>
+
+  <div class="legend" aria-label="Evidence legend">
+    <span class="li"><span class="chip v">Verified</span><span class="en">survived 3-vote adversarial check, primary source</span><span class="de">3-fach adversarial gepr&#252;ft, Prim&#228;rquelle</span></span>
+    <span class="li"><span class="chip t">Target</span><span class="en">company target, not audited outcome</span><span class="de">Unternehmensziel, nicht testiert</span></span>
+    <span class="li"><span class="chip p">Press</span><span class="en">press-reported, no primary document</span><span class="de">Presseberichte, kein Prim&#228;rdokument</span></span>
+    <span class="li"><span class="chip h">Hypothesis</span><span class="en">plausible, unproven &#8212; pilot it</span><span class="de">plausibel, unbewiesen &#8212; pilotieren</span></span>
+    <span class="li"><span class="chip r">Refuted</span><span class="en">killed in verification &#8212; never used here</span><span class="de">in Pr&#252;fung widerlegt &#8212; hier nie verwendet</span></span>
+  </div>
+</header>
+
+<section id="standoff">
+  <div class="sechead"><span class="secnum">01</span>
+    <h2 class="en">The standoff in numbers</h2>
+    <h2 class="de">Die Ausgangslage in Zahlen</h2>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="num">&#8804; 100,000</span>
+      <span class="lbl en">job cuts under deliberation &#8212; VW has officially confirmed only "weighing up to 50,000 more" (13 Jul 2026)</span>
+      <span class="lbl de">diskutierter Stellenabbau &#8212; offiziell best&#228;tigt ist nur die Pr&#252;fung von &#8222;bis zu 50.000 weiteren&#8220; (13.07.2026)</span>
+      <span class="src"><span class="chip p">Press</span></span></div>
+    <div class="stat"><span class="num">4</span>
+      <span class="lbl en">plants reportedly threatened: Hanover ~14k &#183; Emden ~8k &#183; Zwickau ~9k &#183; Neckarsulm ~14k</span>
+      <span class="lbl de">Werke laut Berichten bedroht: Hannover ~14k &#183; Emden ~8k &#183; Zwickau ~9k &#183; Neckarsulm ~14k</span>
+      <span class="src"><span class="chip p">Press</span></span></div>
+    <div class="stat"><span class="num">&#8364;1 bn</span>
+      <span class="lbl en">payment to employees if no successor job-security deal exists (Zukunftstarifvertrag &#167; 8.3)</span>
+      <span class="lbl de">Zahlung an die Besch&#228;ftigten, falls keine Anschlussregelung zur Besch&#228;ftigungssicherung zustande kommt (ZTV &#167; 8.3)</span>
+      <span class="src"><span class="chip v">Verified</span></span></div>
+    <div class="stat"><span class="num">31.12.2030</span>
+      <span class="lbl en">earliest exit from the Zukunftstarifvertrag; compulsory redundancies at VW AG excluded until then (&#167; 2.1, &#167; 8.2)</span>
+      <span class="lbl de">fr&#252;hestm&#246;gliche K&#252;ndigung des Zukunftstarifvertrags; betriebsbedingte K&#252;ndigungen bei der VW AG bis dahin ausgeschlossen (&#167; 2.1, &#167; 8.2)</span>
+      <span class="src"><span class="chip v">Verified</span></span></div>
+    <div class="stat"><span class="num">&gt;&#8364;15 bn/yr</span>
+      <span class="lbl en">cost effects already targeted by the Dec-2024 agreement (incl. &#8364;1.5 bn/yr labor costs)</span>
+      <span class="lbl de">bereits vereinbarte Kosteneffekte aus dem Dezember-2024-Abschluss (davon 1,5 Mrd. &#8364;/Jahr Arbeitskosten)</span>
+      <span class="src"><span class="chip t">Target</span></span></div>
+    <div class="stat"><span class="num">734,000</span>
+      <span class="lbl en">units/yr of German capacity already permanently removed since Dec 2024</span>
+      <span class="lbl de">Einheiten/Jahr deutscher Kapazit&#228;t seit Dezember 2024 bereits dauerhaft abgebaut</span>
+      <span class="src"><span class="chip v">Verified</span></span></div>
+    <div class="stat"><span class="num">10 + 2</span>
+      <span class="lbl en">labor-bloc seats + Lower Saxony (20% stake) = a blocking majority on the supervisory board</span>
+      <span class="lbl de">Arbeitnehmerbank + Land Niedersachsen (20 %-Anteil) = Sperrmehrheit im Aufsichtsrat</span>
+      <span class="src"><span class="chip v">Verified</span></span></div>
+    <div class="stat"><span class="num">2031&#8211;34</span>
+      <span class="lbl en">reported closure effect dates &#8212; 2026 is a decision year, not a closure year</span>
+      <span class="lbl de">berichtete Schlie&#223;ungszeitpunkte &#8212; 2026 ist ein Entscheidungsjahr, kein Schlie&#223;ungsjahr</span>
+      <span class="src"><span class="chip p">Press</span></span></div>
+  </div>
+
+  <div class="callout">
+    <p class="en"><strong>Neither side can move alone.</strong> Management cannot execute compulsory layoffs before 2031 without labor's signature &#8212; or it pays ~&#8364;1&nbsp;bn and goes to war with its own board majority, reversing product commitments it signed 18 months ago. Labor cannot veto forever against a shrunken market it already conceded in 2024. Everything below is built on this symmetry.</p>
+    <p class="de"><strong>Keine Seite kann allein handeln.</strong> Das Management kann betriebsbedingte K&#252;ndigungen vor 2031 nicht ohne die Unterschrift der Arbeitnehmerseite durchsetzen &#8212; oder es zahlt rund 1&nbsp;Mrd.&nbsp;&#8364; und zieht gegen die eigene Aufsichtsratsmehrheit zu Felde, gegen Produktzusagen, die es vor 18 Monaten selbst unterschrieben hat. Die Arbeitnehmerseite kann nicht dauerhaft gegen einen geschrumpften Markt blockieren, den sie 2024 selbst anerkannt hat. Alles Weitere baut auf dieser Symmetrie auf.</p>
+  </div>
+  <p class="caption en" style="margin-top:10px">Legal scope caveat: the ZTV binds VW AG. Audi Neckarsulm sits under Audi AG's separate agreement (job security to 2033); Zwickau (VW Sachsen) migrates into the Haustarif in 2026. The four plants are not legally uniform.</p>
+  <p class="caption de" style="margin-top:10px">Rechtlicher Hinweis: Der ZTV bindet die VW AG. Audi Neckarsulm f&#228;llt unter die separate Audi-Vereinbarung (Besch&#228;ftigungssicherung bis 2033); Zwickau (VW Sachsen) wandert erst 2026 in den Haustarif. Die vier Werke sind rechtlich nicht einheitlich.</p>
+</section>
+
+<section id="deal">
+  <div class="sechead"><span class="secnum">02</span>
+    <h2 class="en">The deal skeleton</h2>
+    <h2 class="de">Das Verhandlungsger&#252;st</h2>
+  </div>
+  <div class="cols3">
+    <div class="col">
+      <h3 class="en">Management gets</h3><h3 class="de">Das Management erh&#228;lt</h3>
+      <ul class="en">
+        <li>A jointly audited savings glide path toward its targets &#8212; defensible to markets <em>because</em> the works council co-signs it</li>
+        <li>Capacity reduction executed as conversions, not politically impossible closures</li>
+        <li>Labor-cost relief partially externalized to the Bundesagentur f&#252;r Arbeit (statutory instruments)</li>
+        <li>The &#8364;1 bn penalty never triggers; no strike costs, no ramp-down chaos</li>
+      </ul>
+      <ul class="de">
+        <li>Einen gemeinsam testierten Einsparpfad zu seinen Zielen &#8212; kapitalmarktf&#228;hig, <em>weil</em> der Betriebsrat ihn mitzeichnet</li>
+        <li>Kapazit&#228;tsabbau als Umwidmung statt politisch unm&#246;glicher Schlie&#223;ungen</li>
+        <li>Arbeitskostenentlastung teilweise &#252;ber die Bundesagentur f&#252;r Arbeit (gesetzliche Instrumente)</li>
+        <li>Die 1-Mrd.-&#8364;-Klausel greift nie; keine Streikkosten, kein Auslauf-Chaos</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="en">Labor gets</h3><h3 class="de">Die Besch&#228;ftigten erhalten</h3>
+      <ul class="en">
+        <li>No compulsory redundancies reaffirmed through the transition</li>
+        <li>Conversion-with-jobs instead of closure at threatened sites</li>
+        <li>A statutory seat: Qualifizierungsgeld legally requires a Betriebsvereinbarung (&#167; 82a Abs. 2 SGB III)</li>
+        <li>Funded retraining at 60/67% net wage replacement; upside participation in success</li>
+      </ul>
+      <ul class="de">
+        <li>Bekr&#228;ftigter Ausschluss betriebsbedingter K&#252;ndigungen durch die gesamte Transformation</li>
+        <li>Umwidmung mit Arbeitspl&#228;tzen statt Schlie&#223;ung an bedrohten Standorten</li>
+        <li>Einen gesetzlichen Platz am Tisch: Qualifizierungsgeld setzt eine Betriebsvereinbarung zwingend voraus (&#167; 82a Abs. 2 SGB III)</li>
+        <li>Gef&#246;rderte Umschulung bei 60/67 % Netto-Entgeltersatz; Beteiligung am Erfolg</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3 class="en">Politics delivers</h3><h3 class="de">Die Politik liefert</h3>
+      <ul class="en">
+        <li>Transformations-Kurzarbeitergeld legislation (the 2019 design, still unenacted)</li>
+        <li>Active backing for a EuroHPC AI-gigafactory bid &#8212; the call opens now</li>
+        <li>A transition-territory designation for auto regions (JTF template)</li>
+        <li>Grid and energy support for site conversions &#8212; and gets industrial peace in return</li>
+      </ul>
+      <ul class="de">
+        <li>Ein Transformations-Kurzarbeitergeld-Gesetz (das 2019er-Konzept, nie umgesetzt)</li>
+        <li>Aktive Unterst&#252;tzung einer EuroHPC-KI-Gigafactory-Bewerbung &#8212; die Ausschreibung &#246;ffnet jetzt</li>
+        <li>Eine Transformationsregion-Ausweisung f&#252;r Autoregionen (JTF als Vorlage)</li>
+        <li>Netz- und Energieunterst&#252;tzung f&#252;r Umwidmungen &#8212; und erh&#228;lt daf&#252;r Industriefrieden</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="sechead"><span class="secnum">03</span>
+    <h2 class="en">The four pillars</h2>
+    <h2 class="de">Die vier S&#228;ulen</h2>
+  </div>
+
+  <div class="pillar">
+    <h3><span class="pnum">P1</span><span class="en">Convert, don't close</span><span class="de">Umwidmen statt schlie&#223;en</span></h3>
+    <p class="en">The mechanism is already proven in-house: the Dec-2024 agreement itself opened Osnabr&#252;ck for "andere Verwendung" (preceding the Rheinmetall defense talks &#8212; outcome still open <span class="chip h">Hypothesis</span>) and wound down Dresden on schedule with third-party concepts contemplated <span class="chip v">Verified</span>. Per-site portfolio: defense/industrial partnerships (highest job intensity), AI/data infrastructure &#8212; file a EuroHPC gigafactory expression of interest <em>now</em> (call opens summer 2026; 77 EOIs already queued; ~&#8532; private capital required; anchor-customer demand risk is real) &#8212; and energy storage / circular economy (Zwickau already carries a Circular-Economy commitment from Dec 2024).</p>
+    <p class="de">Der Mechanismus ist im eigenen Haus bereits erprobt: Der Dezember-2024-Abschluss selbst &#246;ffnete Osnabr&#252;ck f&#252;r &#8222;andere Verwendung&#8220; (Vorstufe der Rheinmetall-Gespr&#228;che &#8212; Ausgang offen <span class="chip h">Hypothese</span>) und beendete die Fertigung in Dresden planm&#228;&#223;ig, Drittkonzepte ausdr&#252;cklich vorgesehen <span class="chip v">Belegt</span>. Standort-Portfolio: R&#252;stungs-/Industriepartnerschaften (h&#246;chste Besch&#228;ftigungsintensit&#228;t), KI-/Dateninfrastruktur &#8212; EuroHPC-Gigafactory-Interessenbekundung <em>jetzt</em> einreichen (Ausschreibung &#246;ffnet Sommer 2026; 77 Bewerbungen bereits in der Pipeline; ~&#8532; privates Kapital n&#246;tig; das Ankerkunden-Risiko ist real) &#8212; sowie Energiespeicher / Kreislaufwirtschaft (Zwickau tr&#228;gt seit Dezember 2024 bereits ein Circular-Economy-Mandat).</p>
+    <div class="reach">
+      <span class="en"><b>Honest coverage</b> &#8212; conversions realistically carry single-digit thousands of jobs across all four sites. The &#8364;1 bn Munich "AI factory" published no job numbers and was a data-center retrofit. This is a site-value play, not the answer to 100,000.</span>
+      <span class="de"><b>Ehrliche Reichweite</b> &#8212; Umwidmungen tragen realistisch einige Tausend Arbeitspl&#228;tze &#252;ber alle vier Standorte. Die M&#252;nchner 1-Mrd.-&#8364;-&#8222;KI-Fabrik&#8220; nannte keine einzige Stellenzahl und war ein Rechenzentrums-Umbau. Dies ist ein Standortwert-Hebel, nicht die Antwort auf 100.000.</span>
+    </div>
+    <div class="chairs">
+      <div class="chair"><b class="en">Management chair</b><b class="de">Management-Stuhl</b>
+        <span class="en">Site value preserved, exit costs avoided &#8212; but conversions alone don't close a &#8364;bn gap. True; they're the smallest lever here.</span>
+        <span class="de">Standortwert erhalten, Ausstiegskosten vermieden &#8212; aber Umwidmungen allein schlie&#223;en keine Milliardenl&#252;cke. Stimmt; sie sind hier der kleinste Hebel.</span></div>
+      <div class="chair"><b class="en">Works-council chair</b><b class="de">Betriebsrats-Stuhl</b>
+        <span class="en">Jobs at converted sites are real but few; the people-protection comes from Pillar 3, not from the buildings.</span>
+        <span class="de">Arbeitspl&#228;tze an umgewidmeten Standorten sind real, aber wenige; der Schutz der Menschen kommt aus S&#228;ule 3, nicht aus den Geb&#228;uden.</span></div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <h3><span class="pnum">P2</span><span class="en">AI inside: cut cost-per-car, not people</span><span class="de">KI nach innen: Kosten pro Fahrzeug statt K&#246;pfe senken</span></h3>
+    <p class="en">VW self-reports &gt;1,200 active AI applications <span class="chip v">Verified as attribution</span>; its Pozna&#324; plant cut energy costs 12% with AI optimization (self-reported); BMW projects up to 30% lower production-<em>planning</em> costs from digital twins <span class="chip t">Target</span>. The base rate is brutal: only 16% of AI-adopting manufacturers met their targets <span class="chip v">Verified</span>. Hence this pillar's core device: a <strong>joint verified-savings ledger</strong> &#8212; every measure gets a baseline, a target, and a quarterly co-audited actual, entered at base-rate-discounted weight until proven. Management gets savings it can defend; labor gets proof that "AI savings" is not a euphemism for headcount. Funded by what the layoff route would burn in severance.</p>
+    <p class="de">VW meldet selbst &gt;1.200 aktive KI-Anwendungen <span class="chip v">Belegt als Zuschreibung</span>; das Werk Posen senkte Energiekosten per KI-Optimierung um 12 % (Eigenangabe); BMW projiziert bis zu 30 % geringere Produktions<em>planungs</em>kosten durch digitale Zwillinge <span class="chip t">Zielwert</span>. Die Basisrate ist brutal: Nur 16 % der KI-einf&#252;hrenden Fertiger erreichten ihre Ziele <span class="chip v">Belegt</span>. Deshalb das Kerninstrument dieser S&#228;ule: ein <strong>gemeinsam testiertes Einsparungs-Register</strong> &#8212; jede Ma&#223;nahme erh&#228;lt Baseline, Ziel und quartalsweise gemeinsam gepr&#252;fte Ist-Werte, bis zum Beweis nur mit Basisraten-Abschlag angerechnet. Das Management bekommt verteidigbare Einsparungen; die Besch&#228;ftigten den Nachweis, dass &#8222;KI-Einsparung&#8220; kein Euphemismus f&#252;r Personalabbau ist. Finanziert aus dem, was der K&#252;ndigungsweg an Abfindungen verbrennen w&#252;rde.</p>
+    <div class="chairs">
+      <div class="chair"><b class="en">Management chair</b><b class="de">Management-Stuhl</b>
+        <span class="en">Only ledger-verified savings count toward the gap; base-rate discounting stops hype-budgeting before the CFO does.</span>
+        <span class="de">Nur registergepr&#252;fte Einsparungen z&#228;hlen zur L&#252;cke; der Basisraten-Abschlag stoppt Hype-Budgetierung, bevor der CFO es tun muss.</span></div>
+      <div class="chair"><b class="en">Works-council chair</b><b class="de">Betriebsrats-Stuhl</b>
+        <span class="en">Efficiency can't quietly become headcount: the ledger is co-audited and redundancies stay contractually excluded.</span>
+        <span class="de">Effizienz kann nicht stillschweigend zu Personalabbau werden: Das Register wird gemeinsam gepr&#252;ft, K&#252;ndigungen bleiben tariflich ausgeschlossen.</span></div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <h3><span class="pnum">P3</span><span class="en">The workforce engine</span><span class="de">Das Besch&#228;ftigungswerk</span></h3>
+    <p class="en">German law already votes for transformation over exit <span class="chip v">Verified</span>: <strong>Qualifizierungsgeld</strong> (&#167;&#167; 82a&#8211;82c SGB III, since 04/2024) pays 60% (67% with children) of net wages for in-company retraining time &#8212; the &#8805;20%-of-plant quorum is trivially met at VW scale, and it legally <em>requires</em> works-council sign-off. The publicly funded exit route is capped by design: Transfer-KuG max 12 months; transfer-measure subsidy &#8804;&#8364;2,500/head (&#8804; ~&#8364;250 M for 100k people). The political ask: enact Transformations-Kurzarbeitergeld (IG Metall's 2019 design &#8212; the verified gap: no current instrument fully funds in-company structural transformation). And the quiet workhorse: natural attrition + Altersteilzeit &#8212; unquantified here <span class="chip h">Hypothesis</span>, hence the joint actuarial study is deliverable #2 on the timeline.</p>
+    <p class="de">Das deutsche Recht stimmt bereits f&#252;r Transformation statt Ausstieg <span class="chip v">Belegt</span>: <strong>Qualifizierungsgeld</strong> (&#167;&#167; 82a&#8211;82c SGB III, seit 04/2024) ersetzt 60 % (67 % mit Kind) des Nettoentgelts f&#252;r innerbetriebliche Qualifizierungszeit &#8212; das Quorum von &#8805;20 % der Belegschaft ist bei VW-Gr&#246;&#223;enordnung trivial erf&#252;llt, und es <em>setzt</em> eine Betriebsvereinbarung gesetzlich voraus. Der &#246;ffentlich gef&#246;rderte Ausstiegsweg ist bewusst gedeckelt: Transfer-KuG max. 12 Monate; Transferma&#223;nahmen-Zuschuss &#8804;2.500 &#8364;/Kopf (&#8804; ~250 Mio. &#8364; f&#252;r 100.000 Menschen). Die politische Forderung: Transformations-Kurzarbeitergeld gesetzlich verankern (das IG-Metall-Konzept von 2019 &#8212; die belegte L&#252;cke: Kein heutiges Instrument finanziert innerbetriebliche Strukturtransformation vollst&#228;ndig). Und das stille Arbeitspferd: nat&#252;rliche Fluktuation + Altersteilzeit &#8212; hier unquantifiziert <span class="chip h">Hypothese</span>, daher ist die gemeinsame versicherungsmathematische Studie Deliverable Nr. 2 im Fahrplan.</p>
+    <div class="chairs">
+      <div class="chair"><b class="en">Management chair</b><b class="de">Management-Stuhl</b>
+        <span class="en">The BA co-finances wages during retraining &#8212; real P&amp;L relief; every retirement is a headcount reduction that costs no severance and no strike.</span>
+        <span class="de">Die BA kofinanziert Entgelt w&#228;hrend der Qualifizierung &#8212; echte GuV-Entlastung; jeder Renteneintritt ist Personalabbau ohne Abfindung und ohne Streik.</span></div>
+      <div class="chair"><b class="en">Works-council chair</b><b class="de">Betriebsrats-Stuhl</b>
+        <span class="en">Statutory sign-off, retraining at 60/67% net inside the company &#8212; versus 12 months of transfer-company limbo. No contest.</span>
+        <span class="de">Gesetzliches Mitzeichnungsrecht, Qualifizierung bei 60/67 % netto im Unternehmen &#8212; gegen 12 Monate Transfergesellschafts-Schwebe. Keine Frage.</span></div>
+    </div>
+  </div>
+
+  <div class="pillar">
+    <h3><span class="pnum">P4</span><span class="en">People power: customers, investors, teachers</span><span class="de">Die Kraft der Belegschaft: Kunden, Kapitalgeber, Lehrmeister</span></h3>
+    <p class="en"><strong>Customers</strong> &#8212; revive and extend employee/family purchase and leasing programs (the Jahreswagen tradition; Jobauto-style salary-conversion leasing): 600k+ employees plus families are a real demand base <span class="chip h">Hypothesis</span>. <strong>Investors</strong> &#8212; Mitarbeiterbeteiligung: employee capital and profit participation tied to ledger-verified transformation success; workers who co-own the upside co-own the discipline. <strong>Teachers</strong> &#8212; the thesis that veteran toolmakers and quality engineers are the scarce input for industrial AI has <em>zero verified evidence</em> in our research pass <span class="chip h">Hypothesis</span> &#8212; so don't assert it, <strong>test it</strong>: one plant, 12 months, ~500 volunteers into AI-adjacent roles under Qualifizierungsgeld, KPIs published in the ledger. A hypothesis with a test plan beats a slogan.</p>
+    <p class="de"><strong>Kunden</strong> &#8212; Mitarbeiter- und Familienkauf- sowie Leasingprogramme beleben und ausweiten (die Jahreswagen-Tradition; Jobauto-Leasing per Entgeltumwandlung): 600.000+ Besch&#228;ftigte plus Familien sind eine reale Nachfragebasis <span class="chip h">Hypothese</span>. <strong>Kapitalgeber</strong> &#8212; Mitarbeiterbeteiligung: Kapital- und Erfolgsbeteiligung, gekoppelt an registergepr&#252;ften Transformationserfolg; wer am Erfolg beteiligt ist, tr&#228;gt die Disziplin mit. <strong>Lehrmeister</strong> &#8212; die These, dass erfahrene Werkzeugmacher und Qualit&#228;tsingenieure der knappe Rohstoff der Industrie-KI sind, hat in unserem Forschungslauf <em>keinen einzigen belegten Nachweis</em> <span class="chip h">Hypothese</span> &#8212; also nicht behaupten, sondern <strong>testen</strong>: ein Werk, 12 Monate, ~500 Freiwillige in KI-nahe Rollen unter Qualifizierungsgeld, KPIs im Register ver&#246;ffentlicht. Eine Hypothese mit Testplan schl&#228;gt jede Parole.</p>
+    <div class="chairs">
+      <div class="chair"><b class="en">Management chair</b><b class="de">Management-Stuhl</b>
+        <span class="en">Demand and capital effects are estimates; the costs are modest and the upside asymmetric. A cheap option worth buying.</span>
+        <span class="de">Nachfrage- und Kapitaleffekte sind Sch&#228;tzungen; die Kosten sind &#252;berschaubar, das Aufw&#228;rtspotenzial asymmetrisch. Eine g&#252;nstige Option, die man kauft.</span></div>
+      <div class="chair"><b class="en">Works-council chair</b><b class="de">Betriebsrats-Stuhl</b>
+        <span class="en">Participation means sharing risk &#8212; acceptable only against the no-layoff guarantee. Which is exactly the trade on the table.</span>
+        <span class="de">Beteiligung hei&#223;t Risiko teilen &#8212; akzeptabel nur gegen die K&#252;ndigungsschutz-Garantie. Genau das ist der Tausch, der auf dem Tisch liegt.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="jobmath">
+  <div class="sechead"><span class="secnum">04</span>
+    <h2 class="en">The honest job math</h2>
+    <h2 class="de">Die ehrliche Job-Rechnung</h2>
+  </div>
+  <p class="prose en">If the press figure of ~100,000 holds, what covers it? Directional brackets &#8212; deliberately drawn as hatching where the evidence is thin. The one solid segment is the one the evidence supports. A plan claiming AI and GPUs absorb 100,000 jobs would be propaganda; this one names its residual.</p>
+  <p class="prose de">Wenn die Pressezahl von ~100.000 h&#228;lt &#8212; was deckt sie ab? Richtungs-Spannen, bewusst schraffiert gezeichnet, wo die Evidenz d&#252;nn ist. Das einzige durchgezogene Segment ist das, das die Evidenz tr&#228;gt. Ein Plan, der behauptet, KI und GPUs absorbierten 100.000 Arbeitspl&#228;tze, w&#228;re Propaganda; dieser hier benennt seinen Rest.</p>
+
+  <div class="bar" role="img" aria-label="Directional job-coverage bar: attrition ~35%, redeployment ~30%, voluntary exits ~15%, conversions ~5%, residual ~15%">
+    <div class="seg attr" style="width:35%"></div>
+    <div class="seg redep" style="width:30%"></div>
+    <div class="seg vol" style="width:15%"></div>
+    <div class="seg conv" style="width:5%"></div>
+    <div class="seg gap" style="width:15%"></div>
+  </div>
+  <div class="barkey">
+    <span class="bk"><span class="sw attr"></span><span class="en"><strong>Natural attrition + Altersteilzeit</strong> &#8212; likely the largest channel (the 2024 deal already routes &gt;35k this way); unquantified &#8594; actuarial study, T+90</span><span class="de"><strong>Nat&#252;rliche Fluktuation + Altersteilzeit</strong> &#8212; wohl der gr&#246;&#223;te Kanal (der 2024er-Abschluss l&#228;uft bereits &gt;35k dar&#252;ber); unquantifiziert &#8594; Studie, T+90</span></span>
+    <span class="bk"><span class="sw redep"></span><span class="en"><strong>Redeployment via Qualifizierungsgeld</strong> &#8212; tens of thousands <em>if</em> pilots prove out; instrument verified, scale is hypothesis</span><span class="de"><strong>Umsetzung via Qualifizierungsgeld</strong> &#8212; Zehntausende, <em>wenn</em> Piloten liefern; Instrument belegt, Gr&#246;&#223;enordnung Hypothese</span></span>
+    <span class="bk"><span class="sw vol"></span><span class="en"><strong>Voluntary programs</strong> &#8212; severance for those who want out; management must publish the route's full cost</span><span class="de"><strong>Freiwilligenprogramme</strong> &#8212; Abfindung f&#252;r Wechselwillige; das Management muss die vollen Kosten dieses Wegs offenlegen</span></span>
+    <span class="bk"><span class="sw conv"></span><span class="en"><strong>Site conversions</strong> &#8212; single-digit thousands, verified counter-case: low job intensity</span><span class="de"><strong>Standort-Umwidmungen</strong> &#8212; einige Tausend, belegter Gegenbefund: geringe Besch&#228;ftigungsintensit&#228;t</span></span>
+    <span class="bk"><span class="sw gap"></span><span class="en"><strong>Residual &#8212; negotiated in daylight</strong>: if channels underdeliver, the 2030 successor talks happen against the ledger's real numbers, not projections</span><span class="de"><strong>Rest &#8212; im Tageslicht verhandelt</strong>: Liefern die Kan&#228;le weniger, verhandelt man 2030 auf Basis der echten Registerzahlen, nicht auf Projektionen</span></span>
+  </div>
+  <p class="caption en">This chart is the blueprint's credibility. What it refuses to claim is the point.</p>
+  <p class="caption de">Dieses Diagramm ist die Glaubw&#252;rdigkeit der Blaupause. Was es nicht behauptet, ist der Punkt.</p>
+</section>
+
+<section id="timeline">
+  <div class="sechead"><span class="secnum">05</span>
+    <h2 class="en">The timeline &#8212; real dates, not invented ones</h2>
+    <h2 class="de">Der Fahrplan &#8212; echte Termine, keine erfundenen</h2>
+  </div>
+  <ul class="tl">
+    <li><span class="when">Now &#8594; Sep 2026</span>
+      <span class="what en"><b>T+90:</b> joint task force stands up; unilateral closure decision frozen; <b>EuroHPC gigafactory expression of interest filed &#8212; the call opens now, summer 2026</b>; two missing studies commissioned (&#9312; full cost of the layoff route, &#9313; age-curve/attrition actuarial); plant audits (grid/space/skills) started; first &#167; 82a Betriebsvereinbarung opened at one pilot plant.</span>
+      <span class="what de"><b>T+90:</b> Gemeinsame Task-Force steht; einseitige Schlie&#223;ungsentscheidung eingefroren; <b>EuroHPC-Gigafactory-Interessenbekundung eingereicht &#8212; die Ausschreibung &#246;ffnet jetzt, Sommer 2026</b>; zwei fehlende Studien beauftragt (&#9312; Vollkosten des K&#252;ndigungswegs, &#9313; Altersstruktur/Fluktuation); Standort-Audits (Netz/Fl&#228;che/Kompetenzen) gestartet; erste &#167; 82a-Betriebsvereinbarung an einem Pilotwerk er&#246;ffnet.</span></li>
+    <li><span class="when">31.12.2026</span>
+      <span class="what en"><b>Statutory deadline:</b> the extended 24-month Kurzarbeitergeld window expires &#8212; bridge instruments decided before it lapses. <b>"Transformation statt K&#252;ndigung" framework agreement signed</b> via the ZTV's consensual revision clause (&#167; 7); verified-savings ledger v1 goes live.</span>
+      <span class="what de"><b>Gesetzliche Frist:</b> Das verl&#228;ngerte 24-Monats-Kurzarbeitergeld l&#228;uft aus &#8212; Br&#252;ckeninstrumente vorher entscheiden. <b>Rahmenvereinbarung &#8222;Transformation statt K&#252;ndigung&#8220; unterzeichnet</b> &#252;ber die Revisionsklausel des ZTV (&#167; 7); Einsparungs-Register v1 geht live.</span></li>
+    <li><span class="when">2027</span>
+      <span class="what en">JTF programming window closes &#8594; push the transition-territory redesignation for auto regions; EuroHPC gigafactory decision lands (construction 2027&#8211;28 if won); pilot plant running (Qualifizierungsgeld + people-as-asset test); Transformations-KuG legislative push in Berlin.</span>
+      <span class="what de">JTF-Programmfenster schlie&#223;t &#8594; Vorsto&#223; zur Ausweisung von Auto-Transformationsregionen; EuroHPC-Gigafactory-Entscheidung f&#228;llt (Bau 2027&#8211;28 bei Zuschlag); Pilotwerk l&#228;uft (Qualifizierungsgeld + Belegschafts-These im Test); Gesetzesinitiative Transformations-KuG in Berlin.</span></li>
+    <li><span class="when">2028&#8211;2030</span>
+      <span class="what en">Scale what the ledger proves; conversions executed at Osnabr&#252;ck-template sites; annual public ledger reports keep both chairs honest.</span>
+      <span class="what de">Skalieren, was das Register beweist; Umwidmungen nach Osnabr&#252;ck-Vorbild umgesetzt; j&#228;hrliche &#246;ffentliche Registerberichte halten beide Seiten ehrlich.</span></li>
+    <li><span class="when">31.12.2030</span>
+      <span class="what en"><b>Contractual deadline:</b> earliest ZTV exit &#8212; the successor job-security agreement is concluded <em>from the ledger's real numbers</em>. &#167; 8.3 (&#8364;1 bn) never triggers, because a successor exists.</span>
+      <span class="what de"><b>Tarifliche Frist:</b> Fr&#252;hestm&#246;gliche ZTV-K&#252;ndigung &#8212; die Anschluss-Besch&#228;ftigungssicherung wird <em>auf Basis der echten Registerzahlen</em> geschlossen. &#167; 8.3 (1 Mrd. &#8364;) greift nie, weil es eine Anschlussregelung gibt.</span></li>
+    <li><span class="when">2031&#8211;2034</span>
+      <span class="what en">The window the press reports as "closures" becomes the conversion-completion window.</span>
+      <span class="what de">Das Fenster, das die Presse als &#8222;Schlie&#223;ungen&#8220; meldet, wird zum Abschlussfenster der Umwidmungen.</span></li>
+  </ul>
+</section>
+
+<section id="giveups">
+  <div class="sechead"><span class="secnum">06</span>
+    <h2 class="en">What each side gives up</h2>
+    <h2 class="de">Was jede Seite aufgibt</h2>
+  </div>
+  <div class="cols3">
+    <div class="col"><h3>Management</h3>
+      <p class="en" style="font-size:15.5px;margin:0">Unilateral closure decisions, opaque savings claims, and the fantasy that a 100k cut is executable before 2031 without labor's signature.</p>
+      <p class="de" style="font-size:15.5px;margin:0">Einseitige Schlie&#223;ungsentscheidungen, intransparente Einsparbehauptungen &#8212; und die Fiktion, ein 100.000er-Abbau sei vor 2031 ohne die Unterschrift der Arbeitnehmerseite durchsetzbar.</p></div>
+    <div class="col"><h3 class="en">Labor</h3><h3 class="de">Besch&#228;ftigte</h3>
+      <p class="en" style="font-size:15.5px;margin:0">Defending every job at every site in its current form &#8212; accepting retraining mobility, site repurposing, and participation risk instead of pure wage claims.</p>
+      <p class="de" style="font-size:15.5px;margin:0">Die Verteidigung jedes Arbeitsplatzes an jedem Standort in seiner heutigen Form &#8212; stattdessen Qualifizierungs-Mobilit&#228;t, Standort-Umwidmung und Beteiligungsrisiko statt reiner Lohnforderungen.</p></div>
+    <div class="col"><h3 class="en">Politics</h3><h3 class="de">Politik</h3>
+      <p class="en" style="font-size:15.5px;margin:0">Spectating. It owes the legislation (Transformations-KuG) and the bid support it has talked about since 2019.</p>
+      <p class="de" style="font-size:15.5px;margin:0">Das Zuschauen. Sie schuldet das Gesetz (Transformations-KuG) und die Bewerbungsunterst&#252;tzung, &#252;ber die seit 2019 geredet wird.</p></div>
+  </div>
+</section>
+
+<section id="unknowns">
+  <div class="sechead"><span class="secnum">07</span>
+    <h2 class="en">What we don't know &#8212; and refuse to fake</h2>
+    <h2 class="de">Was wir nicht wissen &#8212; und nicht vort&#228;uschen</h2>
+  </div>
+  <ol class="unk">
+    <li><span class="en">The true upfront cost of the layoff route &#8212; the widely cited &#8364;100k&#8211;450k/head severance range did <em>not</em> survive verification. Deliverable &#9312;, owed by management.</span><span class="de">Die echten Vorabkosten des K&#252;ndigungswegs &#8212; die viel zitierte Abfindungsspanne von 100&#8211;450 T&#8364;/Kopf hat die Pr&#252;fung <em>nicht</em> &#252;berstanden. Deliverable &#9312;, geschuldet vom Management.</span></li>
+    <li><span class="en">The exact incremental savings gap beyond the Dec-2024 targets &#8212; unpublished. Negotiation starts by putting it on the table.</span><span class="de">Die genaue zus&#228;tzliche Einsparl&#252;cke &#252;ber die Dezember-2024-Ziele hinaus &#8212; unver&#246;ffentlicht. Die Verhandlung beginnt damit, sie auf den Tisch zu legen.</span></li>
+    <li><span class="en">Whether the people-as-asset thesis holds &#8212; pilot it, don't assert it.</span><span class="de">Ob die Belegschafts-als-Rohstoff-These tr&#228;gt &#8212; pilotieren, nicht behaupten.</span></li>
+    <li><span class="en">Plant-level conversion fit (grid, space, skills) for Hanover, Emden, Zwickau, Neckarsulm &#8212; audits due T+90.</span><span class="de">Umwidmungs-Eignung der Werke (Netz, Fl&#228;che, Kompetenzen) f&#252;r Hannover, Emden, Zwickau, Neckarsulm &#8212; Audits f&#228;llig T+90.</span></li>
+    <li><span class="en">The Rheinmetall&#8211;Osnabr&#252;ck outcome &#8212; verify before citing it as a success story.</span><span class="de">Der Ausgang von Rheinmetall&#8211;Osnabr&#252;ck &#8212; erst verifizieren, dann als Erfolgsgeschichte zitieren.</span></li>
+  </ol>
+</section>
+
+<section id="sources">
+  <div class="sechead"><span class="secnum">08</span>
+    <h2 class="en">Sources &amp; method</h2>
+    <h2 class="de">Quellen &amp; Methode</h2>
+  </div>
+  <p class="prose en" style="font-family:var(--sans);font-size:14px;color:var(--muted)">Deep-research pass, 14 Jul 2026: 6 search angles &#183; 30 sources fetched &#183; 148 claims extracted &#183; top 25 adversarially verified by 3 independent refuters each &#8594; 24 confirmed, 1 refuted (and excluded). Full dossier with per-claim votes: <a href="https://github.com/nuved/vw-transformation-blueprint">github.com/nuved/vw-transformation-blueprint</a></p>
+  <p class="prose de" style="font-family:var(--sans);font-size:14px;color:var(--muted)">Deep-Research-Lauf, 14.07.2026: 6 Suchachsen &#183; 30 Quellen abgerufen &#183; 148 Aussagen extrahiert &#183; Top 25 adversarial gepr&#252;ft durch je 3 unabh&#228;ngige Widerleger &#8594; 24 best&#228;tigt, 1 widerlegt (und ausgeschlossen). Vollst&#228;ndiges Dossier mit Abstimmungen je Aussage: <a href="https://github.com/nuved/vw-transformation-blueprint">github.com/nuved/vw-transformation-blueprint</a></p>
+
+  <details>
+    <summary><span class="en">Primary sources (contracts, statutes, company releases)</span><span class="de">Prim&#228;rquellen (Vertr&#228;ge, Gesetze, Unternehmensmitteilungen)</span></summary>
+    <ul>
+      <li><a href="https://www.volkswagen-group.com/de/pressemitteilungen/einigung-erzielt-volkswagen-ag-stellt-sich-wettbewerbsfaehig-fuer-die-zukunft-auf-18911/download?disposition=attachment">VW Group: &#8222;Zukunft Volkswagen" agreement release, 20.12.2024 (PDF)</a></li>
+      <li><a href="https://www.labournet.de/wp-content/uploads/2025/01/VW-Zukunftstarifvertrag010125.pdf">Zukunftstarifvertrag VW AG, 01.01.2025 (contract text)</a></li>
+      <li><a href="https://www.gesetze-im-internet.de/sgb_3/__82a.html">&#167; 82a SGB III (Qualifizierungsgeld)</a> &#183; <a href="https://www.gesetze-im-internet.de/sgb_3/__82b.html">&#167; 82b</a> &#183; <a href="https://www.gesetze-im-internet.de/sgb_3/__111.html">&#167; 111 (Transfer-KuG)</a></li>
+      <li><a href="https://www.arbeitsagentur.de/datei/fachliche-weisungen-qualifizierungsgeld_ba046757.pdf">BA Fachliche Weisungen Qualifizierungsgeld (ba046757)</a> &#183; <a href="https://www.arbeitsagentur.de/unternehmen/finanziell/kurzarbeitergeldformen/transfermassnahmen-transferkurzarbeitergeld">BA: Transferma&#223;nahmen &amp; Transfer-KuG</a></li>
+      <li><a href="https://www.igmetall.de/download/20190605_Faktenblatt_Transformationskurzarbeitergeld__ad5c79ba937cc7628d88a0ddebe62b5fe65bb89f.pdf">IG Metall: Faktenblatt Transformationskurzarbeitergeld, 05.06.2019 (PDF)</a> &#183; <a href="https://www.igmetall.de/tarif/tarifrunden/tarifrunde-volkswagen-2024">IG Metall: Tarifrunde VW 2024</a></li>
+      <li><a href="https://www.telekom.com/en/media/media-information/archive/ai-sovereignty-for-germany-and-europe-1098708">Deutsche Telekom &#215; NVIDIA: Industrial AI Cloud launch</a> &#183; <a href="https://www.telekom.com/en/media/media-information/archive/germany-s-first-ai-factory-for-industry-1101670">operational release, 04/2026</a></li>
+      <li><a href="https://www.europarl.europa.eu/factsheets/en/sheet/214/just-transition-fund-jtf">EP factsheet: Just Transition Fund</a> &#183; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32021R1056">Reg. (EU) 2021/1056</a> &#183; <a href="https://digital-strategy.ec.europa.eu/en/policies/ai-factories">EC: AI factories</a> &#183; <a href="https://commission.europa.eu/topics/competitiveness/competitiveness-coordination-tool-projects/ai-gigafactories_en">EC: AI gigafactories</a></li>
+      <li><a href="https://www.press.bmwgroup.com/global/article/detail/T0450699EN/bmw-group-scales-virtual-factory?language=en">BMW Group: Virtual Factory (T0450699EN)</a> &#183; <a href="https://aws.amazon.com/solutions/case-studies/volkswagen-dpp-generativeai/">AWS &#215; VW case study</a> &#183; <a href="https://www.volkswagen-group.com/en/press-releases/boosting-innovation-reshaping-mobility-volkswagen-group-invests-in-ai-19852">VW Group release 19852 (AI investment)</a></li>
+      <li><a href="https://arxiv.org/pdf/2405.18580">arXiv 2405.18580 (IEEE INDIN 2024) &#8212; WEF/BCG 16% base rate</a> &#183; <a href="https://www.bcg.com/press/24october2024">BCG, 24.10.2024</a></li>
+      <li><a href="https://www.interface-eu.org/publications/ai-gigafactories">interface (Hess &amp; Sieker): AI Gigafactories policy brief, 10/2025</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="en">Reporting on the 2026 restructuring</span><span class="de">Berichterstattung zur Restrukturierung 2026</span></summary>
+    <ul>
+      <li><a href="https://www.cnbc.com/2026/07/10/volkswagen-vw-autos-job-cuts-germany.html">CNBC, 10.07.2026</a> &#183; <a href="https://www.cnbc.com/2026/07/02/volkswagen-vw-job-cuts-germany-autos.html">CNBC, 02.07.2026</a> &#183; <a href="https://www.euronews.com/business/2026/07/09/volkswagen-faces-crunch-talks-over-100000-job-cuts-and-factory-closures">Euronews, 09.07.2026</a></li>
+      <li><a href="https://www.france24.com/en/live-news/20260713-volkswagen-confirms-weighing-up-to-50-000-more-job-cuts-1">France24, 13.07.2026: VW confirms weighing up to 50,000 more cuts</a></li>
+      <li><a href="https://www.t-online.de/finanzen/aktuelles/wirtschaft/id_101335216/volkswagen-will-erstes-werk-ab-2031-schliessen.html">t-online: first closure reported from 2031</a> &#183; <a href="https://www.personalwirtschaft.de/news/hr-organisation/vw-krise-konzern-will-100-000-jobs-streichen-vier-werke-in-deutschland-betroffen-201637/">Personalwirtschaft</a> &#183; <a href="https://www.wiwo.de/unternehmen/auto/vw-insider-stellenabbau-2026/100236176.html">WiWo insider report</a> &#183; <a href="https://www.automobilwoche.de/autohersteller/volkswagen/amw-szenarien-fur-zukunft-der-werke-bei-volkswagen/">Automobilwoche: plant scenarios</a></li>
+      <li><a href="https://finance.yahoo.com/economy/policy/articles/volkswagen-may-soon-cut-100-130600710.html">Yahoo Finance</a> &#183; <a href="https://electrek.co/2024/12/26/volkswagen-to-cut-35000-jobs-but-keep-factories-open/">Electrek on the Dec-2024 deal</a> &#183; <a href="https://techcrunch.com/2024/11/12/the-rivian-volkswagen-joint-venture-deal-is-now-up-to-5-8b/">TechCrunch: Rivian JV $5.8bn</a></li>
+    </ul>
+  </details>
+  <details>
+    <summary><span class="en">Counter-case sources (kept in on purpose)</span><span class="de">Gegenbefund-Quellen (bewusst enthalten)</span></summary>
+    <ul>
+      <li><a href="https://www.brookings.edu/articles/new-evidence-on-data-center-employment-effects/">Brookings: data-center employment effects</a> &#183; <a href="https://www.datacenterknowledge.com/operations-and-management/how-many-jobs-do-data-centers-create-it-depends">DataCenterKnowledge: how many jobs?</a> &#183; <a href="https://hamminstitute.org/site-files/documents/data_center_workforce.pdf">Hamm Institute: data-center workforce (PDF)</a> &#183; <a href="https://qz.com/data-center-jobs-employment-investment-economic-development-051326">Quartz</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Northvolt">Northvolt (Wikipedia)</a> &#183; <a href="https://sifted.eu/articles/northvolt-bankrupt-sweden-tech-latest">Sifted: Northvolt bankruptcy</a> &#8212; the overreach cautionary tale</li>
+      <li><a href="https://www.datacenterdynamics.com/en/news/eu-allocates-20bn-to-developing-four-ai-gigafactories/">DCD: EU &#8364;20bn gigafactories</a> &#183; <a href="https://www.aerospace-and-defence.com/rheinmetall-rejection-vw-plant-osnabrueck-a-5aa7e84b0152d5cbdede424547c46ed7/">aerospace-and-defence.com: Rheinmetall/Osnabr&#252;ck (unverified outcome)</a></li>
+    </ul>
+  </details>
+</section>
+
+</div>
+
+<footer><div class="wrap">
+  <span class="en"><strong>Status 14.07.2026.</strong> The ~100,000-cuts / four-closures premise rests on press reporting; VW has officially confirmed only that it is weighing up to 50,000 additional cuts. All SGB-III and collective-agreement content is general legal information, not legal advice (allgemeine Rechtsinformation, keine Rechtsberatung) &#8212; deadlines and eligibility require review by counsel.</span>
+  <span class="de"><strong>Stand 14.07.2026.</strong> Die Pr&#228;misse von ~100.000 Stellen / vier Schlie&#223;ungen beruht auf Presseberichten; offiziell best&#228;tigt hat VW nur die Pr&#252;fung von bis zu 50.000 weiteren Stellen. Alle Inhalte zu SGB III und Tarifvertr&#228;gen sind allgemeine Rechtsinformation, keine Rechtsberatung &#8212; Fristen und Anspruchsvoraussetzungen bed&#252;rfen anwaltlicher Pr&#252;fung.</span>
+  <span class="en">MIT licensed &#8212; take it, tear it apart, improve it: <a href="https://github.com/nuved/vw-transformation-blueprint">github.com/nuved/vw-transformation-blueprint</a>. Authored by Novid, co-developed with Claude Fable 5 (Anthropic).</span>
+  <span class="de">MIT-lizenziert &#8212; nehmen, zerlegen, verbessern: <a href="https://github.com/nuved/vw-transformation-blueprint">github.com/nuved/vw-transformation-blueprint</a>. Verfasst von Novid, gemeinsam entwickelt mit Claude Fable 5 (Anthropic).</span>
+</div></footer>
+
+<script>
+  function setLang(l){
+    document.documentElement.classList.toggle('de', l==='de');
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(l==='en'));
+    document.getElementById('btn-de').setAttribute('aria-pressed', String(l==='de'));
+    try{localStorage.setItem('vwbp-lang', l);}catch(e){}
+  }
+  (function(){
+    var saved=null;
+    try{saved=localStorage.getItem('vwbp-lang');}catch(e){}
+    var l = saved || ((navigator.language||'').toLowerCase().indexOf('de')===0 ? 'de':'en');
+    setLang(l);
+  })();
+</script>

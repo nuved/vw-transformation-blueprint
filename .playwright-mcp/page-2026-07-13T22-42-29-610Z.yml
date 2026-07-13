@@ -1,0 +1,291 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: VW Transformation Blueprint Â· July 2026
+    - group "Language / Sprache" [ref=e5]:
+      - button "EN" [pressed] [ref=e6] [cursor=pointer]
+      - button "DE" [ref=e7] [cursor=pointer]
+  - generic [ref=e8]:
+    - banner [ref=e9]:
+      - generic [ref=e10]: Volkswagen Â· A negotiating document Â· Not a manifesto
+      - heading "Smarter than layoffs." [level=1] [ref=e11]
+      - paragraph [ref=e12]:
+        - text: Volkswagen is reportedly weighing up to 100,000 job cuts and four German plant closures. The workforce is in the streets. But both sides are bound into a contract neither can leave before 2031 â€” so the real question is not
+        - emphasis [ref=e13]: whether
+        - text: to negotiate, it is
+        - emphasis [ref=e14]: which package both chairs can sign
+        - text: ". This is a candidate: convert plants instead of closing them, cut cost-per-car instead of people, let the law fund the transition â€” and put every number's evidence status on its sleeve."
+      - generic "Evidence legend" [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Verified
+          - generic [ref=e18]: survived 3-vote adversarial check, primary source
+        - generic [ref=e19]:
+          - generic [ref=e20]: Target
+          - generic [ref=e21]: company target, not audited outcome
+        - generic [ref=e22]:
+          - generic [ref=e23]: Press
+          - generic [ref=e24]: press-reported, no primary document
+        - generic [ref=e25]:
+          - generic [ref=e26]: Hypothesis
+          - generic [ref=e27]: plausible, unproven â€” pilot it
+        - generic [ref=e28]:
+          - generic [ref=e29]: Refuted
+          - generic [ref=e30]: killed in verification â€” never used here
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]: "01"
+        - heading "The standoff in numbers" [level=2] [ref=e34]
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]: â‰¤ 100,000
+          - generic [ref=e38]: job cuts under deliberation â€” VW has officially confirmed only "weighing up to 50,000 more" (13 Jul 2026)
+          - generic [ref=e39]: Press
+        - generic [ref=e41]:
+          - generic [ref=e42]: "4"
+          - generic [ref=e43]: "plants reportedly threatened: Hanover ~14k Â· Emden ~8k Â· Zwickau ~9k Â· Neckarsulm ~14k"
+          - generic [ref=e44]: Press
+        - generic [ref=e46]:
+          - generic [ref=e47]: â‚¬1 bn
+          - generic [ref=e48]: payment to employees if no successor job-security deal exists (Zukunftstarifvertrag Â§ 8.3)
+          - generic [ref=e49]: Verified
+        - generic [ref=e51]:
+          - generic [ref=e52]: 31.12.2030
+          - generic [ref=e53]: earliest exit from the Zukunftstarifvertrag; compulsory redundancies at VW AG excluded until then (Â§ 2.1, Â§ 8.2)
+          - generic [ref=e54]: Verified
+        - generic [ref=e56]:
+          - generic [ref=e57]: ">â‚¬15 bn/yr"
+          - generic [ref=e58]: cost effects already targeted by the Dec-2024 agreement (incl. â‚¬1.5 bn/yr labor costs)
+          - generic [ref=e59]: Target
+        - generic [ref=e61]:
+          - generic [ref=e62]: 734,000
+          - generic [ref=e63]: units/yr of German capacity already permanently removed since Dec 2024
+          - generic [ref=e64]: Verified
+        - generic [ref=e66]:
+          - generic [ref=e67]: 10 + 2
+          - generic [ref=e68]: labor-bloc seats + Lower Saxony (20% stake) = a blocking majority on the supervisory board
+          - generic [ref=e69]: Verified
+        - generic [ref=e71]:
+          - generic [ref=e72]: 2031â€“34
+          - generic [ref=e73]: reported closure effect dates â€” 2026 is a decision year, not a closure year
+          - generic [ref=e74]: Press
+      - paragraph [ref=e77]:
+        - strong [ref=e78]: Neither side can move alone.
+        - text: Management cannot execute compulsory layoffs before 2031 without labor's signature â€” or it pays ~â‚¬1 bn and goes to war with its own board majority, reversing product commitments it signed 18 months ago. Labor cannot veto forever against a shrunken market it already conceded in 2024. Everything below is built on this symmetry.
+      - paragraph [ref=e79]: "Legal scope caveat: the ZTV binds VW AG. Audi Neckarsulm sits under Audi AG's separate agreement (job security to 2033); Zwickau (VW Sachsen) migrates into the Haustarif in 2026. The four plants are not legally uniform."
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]: "02"
+        - heading "The deal skeleton" [level=2] [ref=e83]
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Management gets" [level=3] [ref=e86]
+          - list [ref=e87]:
+            - listitem [ref=e88]:
+              - text: A jointly audited savings glide path toward its targets â€” defensible to markets
+              - emphasis [ref=e89]: because
+              - text: the works council co-signs it
+            - listitem [ref=e90]: Capacity reduction executed as conversions, not politically impossible closures
+            - listitem [ref=e91]: Labor-cost relief partially externalized to the Bundesagentur fÃ¼r Arbeit (statutory instruments)
+            - listitem [ref=e92]: The â‚¬1 bn penalty never triggers; no strike costs, no ramp-down chaos
+        - generic [ref=e93]:
+          - heading "Labor gets" [level=3] [ref=e94]
+          - list [ref=e95]:
+            - listitem [ref=e96]: No compulsory redundancies reaffirmed through the transition
+            - listitem [ref=e97]: Conversion-with-jobs instead of closure at threatened sites
+            - listitem [ref=e98]: "A statutory seat: Qualifizierungsgeld legally requires a Betriebsvereinbarung (Â§ 82a Abs. 2 SGB III)"
+            - listitem [ref=e99]: Funded retraining at 60/67% net wage replacement; upside participation in success
+        - generic [ref=e100]:
+          - heading "Politics delivers" [level=3] [ref=e101]
+          - list [ref=e102]:
+            - listitem [ref=e103]: Transformations-Kurzarbeitergeld legislation (the 2019 design, still unenacted)
+            - listitem [ref=e104]: Active backing for a EuroHPC AI-gigafactory bid â€” the call opens now
+            - listitem [ref=e105]: A transition-territory designation for auto regions (JTF template)
+            - listitem [ref=e106]: Grid and energy support for site conversions â€” and gets industrial peace in return
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - generic [ref=e109]: "03"
+        - heading "The four pillars" [level=2] [ref=e110]
+      - generic [ref=e111]:
+        - heading "P1Convert, don't close" [level=3] [ref=e112]
+        - paragraph [ref=e113]:
+          - text: "The mechanism is already proven in-house: the Dec-2024 agreement itself opened OsnabrÃ¼ck for \"andere Verwendung\" (preceding the Rheinmetall defense talks â€” outcome still open"
+          - generic [ref=e114]: Hypothesis
+          - text: ) and wound down Dresden on schedule with third-party concepts contemplated
+          - generic [ref=e115]: Verified
+          - text: ". Per-site portfolio: defense/industrial partnerships (highest job intensity), AI/data infrastructure â€” file a EuroHPC gigafactory expression of interest"
+          - emphasis [ref=e116]: now
+          - text: (call opens summer 2026; 77 EOIs already queued; ~â…” private capital required; anchor-customer demand risk is real) â€” and energy storage / circular economy (Zwickau already carries a Circular-Economy commitment from Dec 2024).
+        - generic [ref=e117]: Honest coverage â€” conversions realistically carry single-digit thousands of jobs across all four sites. The â‚¬1 bn Munich "AI factory" published no job numbers and was a data-center retrofit. This is a site-value play, not the answer to 100,000.
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - generic [ref=e121]: Management chair
+            - text: Site value preserved, exit costs avoided â€” but conversions alone don't close a â‚¬bn gap. True; they're the smallest lever here.
+          - generic [ref=e122]:
+            - generic [ref=e123]: Works-council chair
+            - text: Jobs at converted sites are real but few; the people-protection comes from Pillar 3, not from the buildings.
+      - generic [ref=e124]:
+        - 'heading "P2AI inside: cut cost-per-car, not people" [level=3] [ref=e125]'
+        - paragraph [ref=e126]:
+          - text: VW self-reports >1,200 active AI applications
+          - generic [ref=e127]: Verified as attribution
+          - text: ; its PoznaÅ„ plant cut energy costs 12% with AI optimization (self-reported); BMW projects up to 30% lower production-
+          - emphasis [ref=e128]: planning
+          - text: costs from digital twins
+          - generic [ref=e129]: Target
+          - text: ". The base rate is brutal: only 16% of AI-adopting manufacturers met their targets"
+          - generic [ref=e130]: Verified
+          - text: ". Hence this pillar's core device: a"
+          - strong [ref=e131]: joint verified-savings ledger
+          - text: â€” every measure gets a baseline, a target, and a quarterly co-audited actual, entered at base-rate-discounted weight until proven. Management gets savings it can defend; labor gets proof that "AI savings" is not a euphemism for headcount. Funded by what the layoff route would burn in severance.
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - generic [ref=e134]: Management chair
+            - text: Only ledger-verified savings count toward the gap; base-rate discounting stops hype-budgeting before the CFO does.
+          - generic [ref=e135]:
+            - generic [ref=e136]: Works-council chair
+            - text: "Efficiency can't quietly become headcount: the ledger is co-audited and redundancies stay contractually excluded."
+      - generic [ref=e137]:
+        - heading "P3The workforce engine" [level=3] [ref=e138]
+        - paragraph [ref=e139]:
+          - text: German law already votes for transformation over exit
+          - generic [ref=e140]: Verified
+          - text: ":"
+          - strong [ref=e141]: Qualifizierungsgeld
+          - text: (Â§Â§ 82aâ€“82c SGB III, since 04/2024) pays 60% (67% with children) of net wages for in-company retraining time â€” the â‰¥20%-of-plant quorum is trivially met at VW scale, and it legally
+          - emphasis [ref=e142]: requires
+          - text: "works-council sign-off. The publicly funded exit route is capped by design: Transfer-KuG max 12 months; transfer-measure subsidy â‰¤â‚¬2,500/head (â‰¤ ~â‚¬250 M for 100k people). The political ask: enact Transformations-Kurzarbeitergeld (IG Metall's 2019 design â€” the verified gap: no current instrument fully funds in-company structural transformation). And the quiet workhorse: natural attrition + Altersteilzeit â€” unquantified here"
+          - generic [ref=e143]: Hypothesis
+          - text: ", hence the joint actuarial study is deliverable #2 on the timeline."
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - generic [ref=e146]: Management chair
+            - text: The BA co-finances wages during retraining â€” real P&L relief; every retirement is a headcount reduction that costs no severance and no strike.
+          - generic [ref=e147]:
+            - generic [ref=e148]: Works-council chair
+            - text: Statutory sign-off, retraining at 60/67% net inside the company â€” versus 12 months of transfer-company limbo. No contest.
+      - generic [ref=e149]:
+        - 'heading "P4People power: customers, investors, teachers" [level=3] [ref=e150]'
+        - paragraph [ref=e151]:
+          - strong [ref=e152]: Customers
+          - text: "â€” revive and extend employee/family purchase and leasing programs (the Jahreswagen tradition; Jobauto-style salary-conversion leasing): 600k+ employees plus families are a real demand base"
+          - generic [ref=e153]: Hypothesis
+          - text: .
+          - strong [ref=e154]: Investors
+          - text: "â€” Mitarbeiterbeteiligung: employee capital and profit participation tied to ledger-verified transformation success; workers who co-own the upside co-own the discipline."
+          - strong [ref=e155]: Teachers
+          - text: â€” the thesis that veteran toolmakers and quality engineers are the scarce input for industrial AI has
+          - emphasis [ref=e156]: zero verified evidence
+          - text: in our research pass
+          - generic [ref=e157]: Hypothesis
+          - text: â€” so don't assert it,
+          - strong [ref=e158]: test it
+          - text: ": one plant, 12 months, ~500 volunteers into AI-adjacent roles under Qualifizierungsgeld, KPIs published in the ledger. A hypothesis with a test plan beats a slogan."
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - generic [ref=e161]: Management chair
+            - text: Demand and capital effects are estimates; the costs are modest and the upside asymmetric. A cheap option worth buying.
+          - generic [ref=e162]:
+            - generic [ref=e163]: Works-council chair
+            - text: Participation means sharing risk â€” acceptable only against the no-layoff guarantee. Which is exactly the trade on the table.
+    - generic [ref=e164]:
+      - generic [ref=e165]:
+        - generic [ref=e166]: "04"
+        - heading "The honest job math" [level=2] [ref=e167]
+      - paragraph [ref=e168]: If the press figure of ~100,000 holds, what covers it? Directional brackets â€” deliberately drawn as hatching where the evidence is thin. The one solid segment is the one the evidence supports. A plan claiming AI and GPUs absorb 100,000 jobs would be propaganda; this one names its residual.
+      - 'img "Directional job-coverage bar: attrition ~35%, redeployment ~30%, voluntary exits ~15%, conversions ~5%, residual ~15%" [ref=e169]'
+      - generic [ref=e175]:
+        - generic [ref=e178]:
+          - strong [ref=e179]: Natural attrition + Altersteilzeit
+          - text: â€” likely the largest channel (the 2024 deal already routes >35k this way); unquantified â†’ actuarial study, T+90
+        - generic [ref=e182]:
+          - strong [ref=e183]: Redeployment via Qualifizierungsgeld
+          - text: â€” tens of thousands
+          - emphasis [ref=e184]: if
+          - text: pilots prove out; instrument verified, scale is hypothesis
+        - generic [ref=e187]:
+          - strong [ref=e188]: Voluntary programs
+          - text: â€” severance for those who want out; management must publish the route's full cost
+        - generic [ref=e191]:
+          - strong [ref=e192]: Site conversions
+          - text: "â€” single-digit thousands, verified counter-case: low job intensity"
+        - generic [ref=e195]:
+          - strong [ref=e196]: Residual â€” negotiated in daylight
+          - text: ": if channels underdeliver, the 2030 successor talks happen against the ledger's real numbers, not projections"
+      - paragraph [ref=e197]: This chart is the blueprint's credibility. What it refuses to claim is the point.
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]: "05"
+        - heading "The timeline â€” real dates, not invented ones" [level=2] [ref=e201]
+      - list [ref=e202]:
+        - listitem [ref=e203]:
+          - generic [ref=e204]: Now â†’ Sep 2026
+          - generic [ref=e205]: "T+90: joint task force stands up; unilateral closure decision frozen; EuroHPC gigafactory expression of interest filed â€” the call opens now, summer 2026; two missing studies commissioned (â‘ full cost of the layoff route, â‘¡ age-curve/attrition actuarial); plant audits (grid/space/skills) started; first Â§ 82a Betriebsvereinbarung opened at one pilot plant."
+        - listitem [ref=e206]:
+          - generic [ref=e207]: 31.12.2026
+          - generic [ref=e208]: "Statutory deadline: the extended 24-month Kurzarbeitergeld window expires â€” bridge instruments decided before it lapses. \"Transformation statt KÃ¼ndigung\" framework agreement signed via the ZTV's consensual revision clause (Â§ 7); verified-savings ledger v1 goes live."
+        - listitem [ref=e209]:
+          - generic [ref=e210]: "2027"
+          - generic [ref=e211]: JTF programming window closes â†’ push the transition-territory redesignation for auto regions; EuroHPC gigafactory decision lands (construction 2027â€“28 if won); pilot plant running (Qualifizierungsgeld + people-as-asset test); Transformations-KuG legislative push in Berlin.
+        - listitem [ref=e212]:
+          - generic [ref=e213]: 2028â€“2030
+          - generic [ref=e214]: Scale what the ledger proves; conversions executed at OsnabrÃ¼ck-template sites; annual public ledger reports keep both chairs honest.
+        - listitem [ref=e215]:
+          - generic [ref=e216]: 31.12.2030
+          - generic [ref=e217]:
+            - text: "Contractual deadline: earliest ZTV exit â€” the successor job-security agreement is concluded"
+            - emphasis [ref=e218]: from the ledger's real numbers
+            - text: . Â§ 8.3 (â‚¬1 bn) never triggers, because a successor exists.
+        - listitem [ref=e219]:
+          - generic [ref=e220]: 2031â€“2034
+          - generic [ref=e221]: The window the press reports as "closures" becomes the conversion-completion window.
+    - generic [ref=e222]:
+      - generic [ref=e223]:
+        - generic [ref=e224]: "06"
+        - heading "What each side gives up" [level=2] [ref=e225]
+      - generic [ref=e226]:
+        - generic [ref=e227]:
+          - heading "Management" [level=3] [ref=e228]
+          - paragraph [ref=e229]: Unilateral closure decisions, opaque savings claims, and the fantasy that a 100k cut is executable before 2031 without labor's signature.
+        - generic [ref=e230]:
+          - heading "Labor" [level=3] [ref=e231]
+          - paragraph [ref=e232]: Defending every job at every site in its current form â€” accepting retraining mobility, site repurposing, and participation risk instead of pure wage claims.
+        - generic [ref=e233]:
+          - heading "Politics" [level=3] [ref=e234]
+          - paragraph [ref=e235]: Spectating. It owes the legislation (Transformations-KuG) and the bid support it has talked about since 2019.
+    - generic [ref=e236]:
+      - generic [ref=e237]:
+        - generic [ref=e238]: "07"
+        - heading "What we don't know â€” and refuse to fake" [level=2] [ref=e239]
+      - list [ref=e240]:
+        - listitem [ref=e241]:
+          - generic [ref=e242]:
+            - text: The true upfront cost of the layoff route â€” the widely cited â‚¬100kâ€“450k/head severance range did
+            - emphasis [ref=e243]: not
+            - text: survive verification. Deliverable â‘ , owed by management.
+        - listitem [ref=e244]: The exact incremental savings gap beyond the Dec-2024 targets â€” unpublished. Negotiation starts by putting it on the table.
+        - listitem [ref=e245]: Whether the people-as-asset thesis holds â€” pilot it, don't assert it.
+        - listitem [ref=e246]: Plant-level conversion fit (grid, space, skills) for Hanover, Emden, Zwickau, Neckarsulm â€” audits due T+90.
+        - listitem [ref=e247]: The Rheinmetallâ€“OsnabrÃ¼ck outcome â€” verify before citing it as a success story.
+    - generic [ref=e248]:
+      - generic [ref=e249]:
+        - generic [ref=e250]: "08"
+        - heading "Sources & method" [level=2] [ref=e251]
+      - paragraph [ref=e252]:
+        - text: "Deep-research pass, 14 Jul 2026: 6 search angles Â· 30 sources fetched Â· 148 claims extracted Â· top 25 adversarially verified by 3 independent refuters each â†’ 24 confirmed, 1 refuted (and excluded). Full dossier with per-claim votes:"
+        - link "github.com/nuved/vw-transformation-blueprint" [ref=e253] [cursor=pointer]:
+          - /url: https://github.com/nuved/vw-transformation-blueprint
+      - group [ref=e254]:
+        - generic "Primary sources (contracts, statutes, company releases)" [ref=e255] [cursor=pointer]
+      - group [ref=e256]:
+        - generic "Reporting on the 2026 restructuring" [ref=e257] [cursor=pointer]
+      - group [ref=e258]:
+        - generic "Counter-case sources (kept in on purpose)" [ref=e259] [cursor=pointer]
+  - contentinfo [ref=e260]:
+    - generic [ref=e261]:
+      - generic [ref=e262]:
+        - strong [ref=e263]: Status 14.07.2026.
+        - text: The ~100,000-cuts / four-closures premise rests on press reporting; VW has officially confirmed only that it is weighing up to 50,000 additional cuts. All SGB-III and collective-agreement content is general legal information, not legal advice (allgemeine Rechtsinformation, keine Rechtsberatung) â€” deadlines and eligibility require review by counsel.
+      - generic [ref=e264]:
+        - text: "MIT licensed â€” take it, tear it apart, improve it:"
+        - link "github.com/nuved/vw-transformation-blueprint" [ref=e265] [cursor=pointer]:
+          - /url: https://github.com/nuved/vw-transformation-blueprint
+        - text: . Authored by Novid, co-developed with Claude Fable 5 (Anthropic).

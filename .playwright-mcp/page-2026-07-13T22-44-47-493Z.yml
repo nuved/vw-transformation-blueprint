@@ -1,0 +1,290 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: VW-Transformations-Blaupause · Juli 2026
+    - group "Language / Sprache" [ref=e5]:
+      - button "EN" [ref=e6] [cursor=pointer]
+      - button "DE" [pressed] [ref=e7] [cursor=pointer]
+  - generic [ref=e8]:
+    - banner [ref=e9]:
+      - generic [ref=e10]: Volkswagen · Eine Verhandlungsgrundlage · Kein Manifest
+      - heading "Klüger als Kündigungen." [level=1] [ref=e11]
+      - paragraph [ref=e12]:
+        - text: Volkswagen erwägt Berichten zufolge den Abbau von bis zu 100.000 Stellen und die Schließung von vier deutschen Werken. Die Belegschaft steht auf der Straße. Doch beide Seiten sind in einen Tarifvertrag eingebunden, den vor 2031 niemand einseitig verlassen kann — die eigentliche Frage ist also nicht,
+        - emphasis [ref=e13]: ob
+        - text: verhandelt wird, sondern
+        - emphasis [ref=e14]: welches Paket beide Seiten unterschreiben können
+        - text: ". Dies ist ein Kandidat: Standorte umwidmen statt schließen, Kosten pro Fahrzeug statt Köpfe senken, die Transformation über gesetzliche Instrumente finanzieren — und jede Zahl trägt ihren Evidenz-Status sichtbar am Revers."
+      - generic "Evidence legend" [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]: Verified
+          - generic [ref=e18]: 3-fach adversarial geprüft, Primärquelle
+        - generic [ref=e19]:
+          - generic [ref=e20]: Target
+          - generic [ref=e21]: Unternehmensziel, nicht testiert
+        - generic [ref=e22]:
+          - generic [ref=e23]: Press
+          - generic [ref=e24]: Presseberichte, kein Primärdokument
+        - generic [ref=e25]:
+          - generic [ref=e26]: Hypothesis
+          - generic [ref=e27]: plausibel, unbewiesen — pilotieren
+        - generic [ref=e28]:
+          - generic [ref=e29]: Refuted
+          - generic [ref=e30]: in Prüfung widerlegt — hier nie verwendet
+    - generic [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]: "01"
+        - heading "Die Ausgangslage in Zahlen" [level=2] [ref=e34]
+      - generic [ref=e35]:
+        - generic [ref=e36]:
+          - generic [ref=e37]: ≤ 100,000
+          - generic [ref=e38]: diskutierter Stellenabbau — offiziell bestätigt ist nur die Prüfung von „bis zu 50.000 weiteren“ (13.07.2026)
+          - generic [ref=e39]: Press
+        - generic [ref=e41]:
+          - generic [ref=e42]: "4"
+          - generic [ref=e43]: "Werke laut Berichten bedroht: Hannover ~14k · Emden ~8k · Zwickau ~9k · Neckarsulm ~14k"
+          - generic [ref=e44]: Press
+        - generic [ref=e46]:
+          - generic [ref=e47]: €1 bn
+          - generic [ref=e48]: Zahlung an die Beschäftigten, falls keine Anschlussregelung zur Beschäftigungssicherung zustande kommt (ZTV § 8.3)
+          - generic [ref=e49]: Verified
+        - generic [ref=e51]:
+          - generic [ref=e52]: 31.12.2030
+          - generic [ref=e53]: frühestmögliche Kündigung des Zukunftstarifvertrags; betriebsbedingte Kündigungen bei der VW AG bis dahin ausgeschlossen (§ 2.1, § 8.2)
+          - generic [ref=e54]: Verified
+        - generic [ref=e56]:
+          - generic [ref=e57]: ">€15 bn/yr"
+          - generic [ref=e58]: bereits vereinbarte Kosteneffekte aus dem Dezember-2024-Abschluss (davon 1,5 Mrd. €/Jahr Arbeitskosten)
+          - generic [ref=e59]: Target
+        - generic [ref=e61]:
+          - generic [ref=e62]: 734,000
+          - generic [ref=e63]: Einheiten/Jahr deutscher Kapazität seit Dezember 2024 bereits dauerhaft abgebaut
+          - generic [ref=e64]: Verified
+        - generic [ref=e66]:
+          - generic [ref=e67]: 10 + 2
+          - generic [ref=e68]: Arbeitnehmerbank + Land Niedersachsen (20 %-Anteil) = Sperrmehrheit im Aufsichtsrat
+          - generic [ref=e69]: Verified
+        - generic [ref=e71]:
+          - generic [ref=e72]: 2031–34
+          - generic [ref=e73]: berichtete Schließungszeitpunkte — 2026 ist ein Entscheidungsjahr, kein Schließungsjahr
+          - generic [ref=e74]: Press
+      - paragraph [ref=e77]:
+        - strong [ref=e78]: Keine Seite kann allein handeln.
+        - text: Das Management kann betriebsbedingte Kündigungen vor 2031 nicht ohne die Unterschrift der Arbeitnehmerseite durchsetzen — oder es zahlt rund 1 Mrd. € und zieht gegen die eigene Aufsichtsratsmehrheit zu Felde, gegen Produktzusagen, die es vor 18 Monaten selbst unterschrieben hat. Die Arbeitnehmerseite kann nicht dauerhaft gegen einen geschrumpften Markt blockieren, den sie 2024 selbst anerkannt hat. Alles Weitere baut auf dieser Symmetrie auf.
+      - paragraph [ref=e79]: "Rechtlicher Hinweis: Der ZTV bindet die VW AG. Audi Neckarsulm fällt unter die separate Audi-Vereinbarung (Beschäftigungssicherung bis 2033); Zwickau (VW Sachsen) wandert erst 2026 in den Haustarif. Die vier Werke sind rechtlich nicht einheitlich."
+    - generic [ref=e80]:
+      - generic [ref=e81]:
+        - generic [ref=e82]: "02"
+        - heading "Das Verhandlungsgerüst" [level=2] [ref=e83]
+      - generic [ref=e84]:
+        - generic [ref=e85]:
+          - heading "Das Management erhält" [level=3] [ref=e86]
+          - list [ref=e87]:
+            - listitem [ref=e88]:
+              - text: Einen gemeinsam testierten Einsparpfad zu seinen Zielen — kapitalmarktfähig,
+              - emphasis [ref=e89]: weil
+              - text: der Betriebsrat ihn mitzeichnet
+            - listitem [ref=e90]: Kapazitätsabbau als Umwidmung statt politisch unmöglicher Schließungen
+            - listitem [ref=e91]: Arbeitskostenentlastung teilweise über die Bundesagentur für Arbeit (gesetzliche Instrumente)
+            - listitem [ref=e92]: Die 1-Mrd.-€-Klausel greift nie; keine Streikkosten, kein Auslauf-Chaos
+        - generic [ref=e93]:
+          - heading "Die Beschäftigten erhalten" [level=3] [ref=e94]
+          - list [ref=e95]:
+            - listitem [ref=e96]: Bekräftigter Ausschluss betriebsbedingter Kündigungen durch die gesamte Transformation
+            - listitem [ref=e97]: Umwidmung mit Arbeitsplätzen statt Schließung an bedrohten Standorten
+            - listitem [ref=e98]: "Einen gesetzlichen Platz am Tisch: Qualifizierungsgeld setzt eine Betriebsvereinbarung zwingend voraus (§ 82a Abs. 2 SGB III)"
+            - listitem [ref=e99]: Geförderte Umschulung bei 60/67 % Netto-Entgeltersatz; Beteiligung am Erfolg
+        - generic [ref=e100]:
+          - heading "Die Politik liefert" [level=3] [ref=e101]
+          - list [ref=e102]:
+            - listitem [ref=e103]: Ein Transformations-Kurzarbeitergeld-Gesetz (das 2019er-Konzept, nie umgesetzt)
+            - listitem [ref=e104]: Aktive Unterstützung einer EuroHPC-KI-Gigafactory-Bewerbung — die Ausschreibung öffnet jetzt
+            - listitem [ref=e105]: Eine Transformationsregion-Ausweisung für Autoregionen (JTF als Vorlage)
+            - listitem [ref=e106]: Netz- und Energieunterstützung für Umwidmungen — und erhält dafür Industriefrieden
+    - generic [ref=e107]:
+      - generic [ref=e108]:
+        - generic [ref=e109]: "03"
+        - heading "Die vier Säulen" [level=2] [ref=e110]
+      - generic [ref=e111]:
+        - heading "P1 Umwidmen statt schließen" [level=3] [ref=e112]
+        - paragraph [ref=e113]:
+          - text: "Der Mechanismus ist im eigenen Haus bereits erprobt: Der Dezember-2024-Abschluss selbst öffnete Osnabrück für „andere Verwendung“ (Vorstufe der Rheinmetall-Gespräche — Ausgang offen"
+          - generic [ref=e114]: Hypothese
+          - text: ) und beendete die Fertigung in Dresden planmäßig, Drittkonzepte ausdrücklich vorgesehen
+          - generic [ref=e115]: Belegt
+          - text: ". Standort-Portfolio: Rüstungs-/Industriepartnerschaften (höchste Beschäftigungsintensität), KI-/Dateninfrastruktur — EuroHPC-Gigafactory-Interessenbekundung"
+          - emphasis [ref=e116]: jetzt
+          - text: einreichen (Ausschreibung öffnet Sommer 2026; 77 Bewerbungen bereits in der Pipeline; ~⅔ privates Kapital nötig; das Ankerkunden-Risiko ist real) — sowie Energiespeicher / Kreislaufwirtschaft (Zwickau trägt seit Dezember 2024 bereits ein Circular-Economy-Mandat).
+        - generic [ref=e117]: Ehrliche Reichweite — Umwidmungen tragen realistisch einige Tausend Arbeitsplätze über alle vier Standorte. Die Münchner 1-Mrd.-€-„KI-Fabrik“ nannte keine einzige Stellenzahl und war ein Rechenzentrums-Umbau. Dies ist ein Standortwert-Hebel, nicht die Antwort auf 100.000.
+        - generic [ref=e119]:
+          - generic [ref=e120]:
+            - generic [ref=e121]: Management-Stuhl
+            - text: Standortwert erhalten, Ausstiegskosten vermieden — aber Umwidmungen allein schließen keine Milliardenlücke. Stimmt; sie sind hier der kleinste Hebel.
+          - generic [ref=e122]:
+            - generic [ref=e123]: Betriebsrats-Stuhl
+            - text: Arbeitsplätze an umgewidmeten Standorten sind real, aber wenige; der Schutz der Menschen kommt aus Säule 3, nicht aus den Gebäuden.
+      - generic [ref=e124]:
+        - 'heading "P2 KI nach innen: Kosten pro Fahrzeug statt Köpfe senken" [level=3] [ref=e125]'
+        - paragraph [ref=e126]:
+          - text: VW meldet selbst >1.200 aktive KI-Anwendungen
+          - generic [ref=e127]: Belegt als Zuschreibung
+          - text: ; das Werk Posen senkte Energiekosten per KI-Optimierung um 12 % (Eigenangabe); BMW projiziert bis zu 30 % geringere Produktions
+          - emphasis [ref=e128]: planungs
+          - text: kosten durch digitale Zwillinge
+          - generic [ref=e129]: Zielwert
+          - text: ". Die Basisrate ist brutal: Nur 16 % der KI-einführenden Fertiger erreichten ihre Ziele"
+          - generic [ref=e130]: Belegt
+          - text: ". Deshalb das Kerninstrument dieser Säule: ein"
+          - strong [ref=e131]: gemeinsam testiertes Einsparungs-Register
+          - text: — jede Maßnahme erhält Baseline, Ziel und quartalsweise gemeinsam geprüfte Ist-Werte, bis zum Beweis nur mit Basisraten-Abschlag angerechnet. Das Management bekommt verteidigbare Einsparungen; die Beschäftigten den Nachweis, dass „KI-Einsparung“ kein Euphemismus für Personalabbau ist. Finanziert aus dem, was der Kündigungsweg an Abfindungen verbrennen würde.
+        - generic [ref=e132]:
+          - generic [ref=e133]:
+            - generic [ref=e134]: Management-Stuhl
+            - text: Nur registergeprüfte Einsparungen zählen zur Lücke; der Basisraten-Abschlag stoppt Hype-Budgetierung, bevor der CFO es tun muss.
+          - generic [ref=e135]:
+            - generic [ref=e136]: Betriebsrats-Stuhl
+            - text: "Effizienz kann nicht stillschweigend zu Personalabbau werden: Das Register wird gemeinsam geprüft, Kündigungen bleiben tariflich ausgeschlossen."
+      - generic [ref=e137]:
+        - heading "P3 Das Beschäftigungswerk" [level=3] [ref=e138]
+        - paragraph [ref=e139]:
+          - text: Das deutsche Recht stimmt bereits für Transformation statt Ausstieg
+          - generic [ref=e140]: Belegt
+          - text: ":"
+          - strong [ref=e141]: Qualifizierungsgeld
+          - text: (§§ 82a–82c SGB III, seit 04/2024) ersetzt 60 % (67 % mit Kind) des Nettoentgelts für innerbetriebliche Qualifizierungszeit — das Quorum von ≥20 % der Belegschaft ist bei VW-Größenordnung trivial erfüllt, und es
+          - emphasis [ref=e142]: setzt
+          - text: "eine Betriebsvereinbarung gesetzlich voraus. Der öffentlich geförderte Ausstiegsweg ist bewusst gedeckelt: Transfer-KuG max. 12 Monate; Transfermaßnahmen-Zuschuss ≤2.500 €/Kopf (≤ ~250 Mio. € für 100.000 Menschen). Die politische Forderung: Transformations-Kurzarbeitergeld gesetzlich verankern (das IG-Metall-Konzept von 2019 — die belegte Lücke: Kein heutiges Instrument finanziert innerbetriebliche Strukturtransformation vollständig). Und das stille Arbeitspferd: natürliche Fluktuation + Altersteilzeit — hier unquantifiziert"
+          - generic [ref=e143]: Hypothese
+          - text: ", daher ist die gemeinsame versicherungsmathematische Studie Deliverable Nr. 2 im Fahrplan."
+        - generic [ref=e144]:
+          - generic [ref=e145]:
+            - generic [ref=e146]: Management-Stuhl
+            - text: Die BA kofinanziert Entgelt während der Qualifizierung — echte GuV-Entlastung; jeder Renteneintritt ist Personalabbau ohne Abfindung und ohne Streik.
+          - generic [ref=e147]:
+            - generic [ref=e148]: Betriebsrats-Stuhl
+            - text: Gesetzliches Mitzeichnungsrecht, Qualifizierung bei 60/67 % netto im Unternehmen — gegen 12 Monate Transfergesellschafts-Schwebe. Keine Frage.
+      - generic [ref=e149]:
+        - 'heading "P4 Die Kraft der Belegschaft: Kunden, Kapitalgeber, Lehrmeister" [level=3] [ref=e150]'
+        - paragraph [ref=e151]:
+          - strong [ref=e152]: Kunden
+          - text: "— Mitarbeiter- und Familienkauf- sowie Leasingprogramme beleben und ausweiten (die Jahreswagen-Tradition; Jobauto-Leasing per Entgeltumwandlung): 600.000+ Beschäftigte plus Familien sind eine reale Nachfragebasis"
+          - generic [ref=e153]: Hypothese
+          - text: .
+          - strong [ref=e154]: Kapitalgeber
+          - text: "— Mitarbeiterbeteiligung: Kapital- und Erfolgsbeteiligung, gekoppelt an registergeprüften Transformationserfolg; wer am Erfolg beteiligt ist, trägt die Disziplin mit."
+          - strong [ref=e155]: Lehrmeister
+          - text: — die These, dass erfahrene Werkzeugmacher und Qualitätsingenieure der knappe Rohstoff der Industrie-KI sind, hat in unserem Forschungslauf
+          - emphasis [ref=e156]: keinen einzigen belegten Nachweis
+          - generic [ref=e157]: Hypothese
+          - text: — also nicht behaupten, sondern
+          - strong [ref=e158]: testen
+          - text: ": ein Werk, 12 Monate, ~500 Freiwillige in KI-nahe Rollen unter Qualifizierungsgeld, KPIs im Register veröffentlicht. Eine Hypothese mit Testplan schlägt jede Parole."
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - generic [ref=e161]: Management-Stuhl
+            - text: Nachfrage- und Kapitaleffekte sind Schätzungen; die Kosten sind überschaubar, das Aufwärtspotenzial asymmetrisch. Eine günstige Option, die man kauft.
+          - generic [ref=e162]:
+            - generic [ref=e163]: Betriebsrats-Stuhl
+            - text: Beteiligung heißt Risiko teilen — akzeptabel nur gegen die Kündigungsschutz-Garantie. Genau das ist der Tausch, der auf dem Tisch liegt.
+    - generic [ref=e164]:
+      - generic [ref=e165]:
+        - generic [ref=e166]: "04"
+        - heading "Die ehrliche Job-Rechnung" [level=2] [ref=e167]
+      - paragraph [ref=e168]: Wenn die Pressezahl von ~100.000 hält — was deckt sie ab? Richtungs-Spannen, bewusst schraffiert gezeichnet, wo die Evidenz dünn ist. Das einzige durchgezogene Segment ist das, das die Evidenz trägt. Ein Plan, der behauptet, KI und GPUs absorbierten 100.000 Arbeitsplätze, wäre Propaganda; dieser hier benennt seinen Rest.
+      - 'img "Directional job-coverage bar: attrition ~35%, redeployment ~30%, voluntary exits ~15%, conversions ~5%, residual ~15%" [ref=e169]'
+      - generic [ref=e175]:
+        - generic [ref=e178]:
+          - strong [ref=e179]: Natürliche Fluktuation + Altersteilzeit
+          - text: — wohl der größte Kanal (der 2024er-Abschluss läuft bereits >35k darüber); unquantifiziert → Studie, T+90
+        - generic [ref=e182]:
+          - strong [ref=e183]: Umsetzung via Qualifizierungsgeld
+          - text: — Zehntausende,
+          - emphasis [ref=e184]: wenn
+          - text: Piloten liefern; Instrument belegt, Größenordnung Hypothese
+        - generic [ref=e187]:
+          - strong [ref=e188]: Freiwilligenprogramme
+          - text: — Abfindung für Wechselwillige; das Management muss die vollen Kosten dieses Wegs offenlegen
+        - generic [ref=e191]:
+          - strong [ref=e192]: Standort-Umwidmungen
+          - text: "— einige Tausend, belegter Gegenbefund: geringe Beschäftigungsintensität"
+        - generic [ref=e195]:
+          - strong [ref=e196]: Rest — im Tageslicht verhandelt
+          - text: ": Liefern die Kanäle weniger, verhandelt man 2030 auf Basis der echten Registerzahlen, nicht auf Projektionen"
+      - paragraph [ref=e197]: Dieses Diagramm ist die Glaubwürdigkeit der Blaupause. Was es nicht behauptet, ist der Punkt.
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]: "05"
+        - heading "Der Fahrplan — echte Termine, keine erfundenen" [level=2] [ref=e201]
+      - list [ref=e202]:
+        - listitem [ref=e203]:
+          - generic [ref=e204]: Now → Sep 2026
+          - generic [ref=e205]: "T+90: Gemeinsame Task-Force steht; einseitige Schließungsentscheidung eingefroren; EuroHPC-Gigafactory-Interessenbekundung eingereicht — die Ausschreibung öffnet jetzt, Sommer 2026; zwei fehlende Studien beauftragt (① Vollkosten des Kündigungswegs, ② Altersstruktur/Fluktuation); Standort-Audits (Netz/Fläche/Kompetenzen) gestartet; erste § 82a-Betriebsvereinbarung an einem Pilotwerk eröffnet."
+        - listitem [ref=e206]:
+          - generic [ref=e207]: 31.12.2026
+          - generic [ref=e208]: "Gesetzliche Frist: Das verlängerte 24-Monats-Kurzarbeitergeld läuft aus — Brückeninstrumente vorher entscheiden. Rahmenvereinbarung „Transformation statt Kündigung“ unterzeichnet über die Revisionsklausel des ZTV (§ 7); Einsparungs-Register v1 geht live."
+        - listitem [ref=e209]:
+          - generic [ref=e210]: "2027"
+          - generic [ref=e211]: JTF-Programmfenster schließt → Vorstoß zur Ausweisung von Auto-Transformationsregionen; EuroHPC-Gigafactory-Entscheidung fällt (Bau 2027–28 bei Zuschlag); Pilotwerk läuft (Qualifizierungsgeld + Belegschafts-These im Test); Gesetzesinitiative Transformations-KuG in Berlin.
+        - listitem [ref=e212]:
+          - generic [ref=e213]: 2028–2030
+          - generic [ref=e214]: Skalieren, was das Register beweist; Umwidmungen nach Osnabrück-Vorbild umgesetzt; jährliche öffentliche Registerberichte halten beide Seiten ehrlich.
+        - listitem [ref=e215]:
+          - generic [ref=e216]: 31.12.2030
+          - generic [ref=e217]:
+            - text: "Tarifliche Frist: Frühestmögliche ZTV-Kündigung — die Anschluss-Beschäftigungssicherung wird"
+            - emphasis [ref=e218]: auf Basis der echten Registerzahlen
+            - text: geschlossen. § 8.3 (1 Mrd. €) greift nie, weil es eine Anschlussregelung gibt.
+        - listitem [ref=e219]:
+          - generic [ref=e220]: 2031–2034
+          - generic [ref=e221]: Das Fenster, das die Presse als „Schließungen“ meldet, wird zum Abschlussfenster der Umwidmungen.
+    - generic [ref=e222]:
+      - generic [ref=e223]:
+        - generic [ref=e224]: "06"
+        - heading "Was jede Seite aufgibt" [level=2] [ref=e225]
+      - generic [ref=e226]:
+        - generic [ref=e227]:
+          - heading "Management" [level=3] [ref=e228]
+          - paragraph [ref=e229]: Einseitige Schließungsentscheidungen, intransparente Einsparbehauptungen — und die Fiktion, ein 100.000er-Abbau sei vor 2031 ohne die Unterschrift der Arbeitnehmerseite durchsetzbar.
+        - generic [ref=e230]:
+          - heading "Beschäftigte" [level=3] [ref=e231]
+          - paragraph [ref=e232]: Die Verteidigung jedes Arbeitsplatzes an jedem Standort in seiner heutigen Form — stattdessen Qualifizierungs-Mobilität, Standort-Umwidmung und Beteiligungsrisiko statt reiner Lohnforderungen.
+        - generic [ref=e233]:
+          - heading "Politik" [level=3] [ref=e234]
+          - paragraph [ref=e235]: Das Zuschauen. Sie schuldet das Gesetz (Transformations-KuG) und die Bewerbungsunterstützung, über die seit 2019 geredet wird.
+    - generic [ref=e236]:
+      - generic [ref=e237]:
+        - generic [ref=e238]: "07"
+        - heading "Was wir nicht wissen — und nicht vortäuschen" [level=2] [ref=e239]
+      - list [ref=e240]:
+        - listitem [ref=e241]:
+          - generic [ref=e242]:
+            - text: Die echten Vorabkosten des Kündigungswegs — die viel zitierte Abfindungsspanne von 100–450 T€/Kopf hat die Prüfung
+            - emphasis [ref=e243]: nicht
+            - text: überstanden. Deliverable ①, geschuldet vom Management.
+        - listitem [ref=e244]: Die genaue zusätzliche Einsparlücke über die Dezember-2024-Ziele hinaus — unveröffentlicht. Die Verhandlung beginnt damit, sie auf den Tisch zu legen.
+        - listitem [ref=e245]: Ob die Belegschafts-als-Rohstoff-These trägt — pilotieren, nicht behaupten.
+        - listitem [ref=e246]: Umwidmungs-Eignung der Werke (Netz, Fläche, Kompetenzen) für Hannover, Emden, Zwickau, Neckarsulm — Audits fällig T+90.
+        - listitem [ref=e247]: Der Ausgang von Rheinmetall–Osnabrück — erst verifizieren, dann als Erfolgsgeschichte zitieren.
+    - generic [ref=e248]:
+      - generic [ref=e249]:
+        - generic [ref=e250]: "08"
+        - heading "Quellen & Methode" [level=2] [ref=e251]
+      - paragraph [ref=e252]:
+        - text: "Deep-Research-Lauf, 14.07.2026: 6 Suchachsen · 30 Quellen abgerufen · 148 Aussagen extrahiert · Top 25 adversarial geprüft durch je 3 unabhängige Widerleger → 24 bestätigt, 1 widerlegt (und ausgeschlossen). Vollständiges Dossier mit Abstimmungen je Aussage:"
+        - link "github.com/nuved/vw-transformation-blueprint" [ref=e253] [cursor=pointer]:
+          - /url: https://github.com/nuved/vw-transformation-blueprint
+      - group [ref=e254]:
+        - generic "Primärquellen (Verträge, Gesetze, Unternehmensmitteilungen)" [ref=e255] [cursor=pointer]
+      - group [ref=e256]:
+        - generic "Berichterstattung zur Restrukturierung 2026" [ref=e257] [cursor=pointer]
+      - group [ref=e258]:
+        - generic "Gegenbefund-Quellen (bewusst enthalten)" [ref=e259] [cursor=pointer]
+  - contentinfo [ref=e260]:
+    - generic [ref=e261]:
+      - generic [ref=e262]:
+        - strong [ref=e263]: Stand 14.07.2026.
+        - text: Die Prämisse von ~100.000 Stellen / vier Schließungen beruht auf Presseberichten; offiziell bestätigt hat VW nur die Prüfung von bis zu 50.000 weiteren Stellen. Alle Inhalte zu SGB III und Tarifverträgen sind allgemeine Rechtsinformation, keine Rechtsberatung — Fristen und Anspruchsvoraussetzungen bedürfen anwaltlicher Prüfung.
+      - generic [ref=e264]:
+        - text: "MIT-lizenziert — nehmen, zerlegen, verbessern:"
+        - link "github.com/nuved/vw-transformation-blueprint" [ref=e265] [cursor=pointer]:
+          - /url: https://github.com/nuved/vw-transformation-blueprint
+        - text: . Verfasst von Novid, gemeinsam entwickelt mit Claude Fable 5 (Anthropic).

@@ -1,0 +1,420 @@
+- generic [ref=e1]:
+  - dialog "Welcome to France Médias Monde Consent Management" [ref=e4]:
+    - document [active] [ref=e5]:
+      - heading "France 24" [level=1] [ref=e7]
+      - paragraph [ref=e10]:
+        - heading "Your personal data, your options, our responsibility" [level=2] [ref=e11]
+        - list [ref=e12]:
+          - listitem [ref=e13]: We and our partners use cookies or similar technologies to access and store non-sensitive information such as your IP address.
+          - listitem [ref=e14]: The processing of your personal data allows us, for example, to improve your user experience, monitor audience ratings, offer social networks features, or display personalized advertisements.
+          - listitem [ref=e15]: By clicking "Accept", you consent to the use of cookies or similar technologies by France Médias Monde and its partners.
+          - listitem [ref=e16]: You can change your choice or withdraw your consent anytime by clicking "Customize" below or the "Manage my privacy settings" link available in the menu.
+        - link "See our 233 partners" [ref=e17] [cursor=pointer]:
+          - /url: javascript:Didomi.preferences.show('vendors')
+        - generic [ref=e18]:
+          - text: "We and our partners do the following data processing based on your consent:"
+          - generic [ref=e19]: store and/or access information on a device, personalised advertising and content, advertising and content measurement, audience research and services development
+      - generic [ref=e20]:
+        - button "Accept" [ref=e21] [cursor=pointer]
+        - button "Deny" [ref=e22] [cursor=pointer]
+        - button "Customize" [ref=e23] [cursor=pointer]
+  - link "Skip to main content" [ref=e24] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner:
+    - navigation [ref=e25]:
+      - navigation [ref=e26]:
+        - listitem [ref=e27]:
+          - 'link "France 24 - International breaking news, top stories and headlines: Back to homepage" [ref=e28] [cursor=pointer]':
+            - /url: /en/
+            - generic [ref=e29]: France 24 - International breaking news, top stories and headlines
+        - listitem [ref=e32]:
+          - link "Home" [ref=e33] [cursor=pointer]:
+            - /url: /en/
+        - listitem [ref=e34]:
+          - link "Shows" [ref=e35] [cursor=pointer]:
+            - /url: /en/tv-shows/latest-shows/
+        - listitem [ref=e36]:
+          - link "Newsfeed" [ref=e37] [cursor=pointer]:
+            - /url: /en/live-news/
+        - listitem [ref=e38]:
+          - link "Live" [ref=e39] [cursor=pointer]:
+            - /url: /en/live
+        - listitem
+        - listitem [ref=e40]:
+          - button "Open the menu" [ref=e41] [cursor=pointer]:
+            - generic: en
+        - listitem [ref=e42]:
+          - button "Open the menu" [ref=e44] [cursor=pointer]:
+            - generic: Settings
+        - listitem [ref=e45]:
+          - 'button "Menu: Open the menu" [ref=e46] [cursor=pointer]':
+            - generic: Menu
+    - list [ref=e50]:
+      - listitem [ref=e51]:
+        - link "France" [ref=e52] [cursor=pointer]:
+          - /url: /en/france/
+      - listitem [ref=e55]:
+        - link "Africa" [ref=e56] [cursor=pointer]:
+          - /url: /en/africa/
+      - listitem [ref=e59]:
+        - link "Middle East" [ref=e60] [cursor=pointer]:
+          - /url: /en/middle-east/
+      - listitem [ref=e63]:
+        - link "Americas" [ref=e64] [cursor=pointer]:
+          - /url: /en/americas/
+      - listitem [ref=e67]:
+        - link "Europe" [ref=e68] [cursor=pointer]:
+          - /url: /en/europe/
+      - listitem [ref=e71]:
+        - link "Asia-Pacific" [ref=e72] [cursor=pointer]:
+          - /url: /en/asia-pacific/
+  - main [ref=e75]:
+    - generic [ref=e79]:
+      - navigation [ref=e80]:
+        - list [ref=e81]:
+          - listitem [ref=e82]:
+            - link "Home" [ref=e83] [cursor=pointer]:
+              - /url: /en/
+          - listitem [ref=e84]:
+            - link "Live news" [ref=e87] [cursor=pointer]:
+              - /url: /en/live-news/
+      - generic [ref=e88]:
+        - heading "Volkswagen confirms weighing up to 50,000 more job cuts" [level=1] [ref=e89]
+        - paragraph [ref=e90]: Frankfurt (Germany) (AFP) – Volkswagen's CEO told employees Monday a further 50,000 jobs could go at the struggling auto giant, according to an internal memo seen by AFP, confirming reports the group is targeting 100,000 cuts worldwide.
+      - generic [ref=e91]:
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - generic [ref=e94]:
+              - paragraph [ref=e95]:
+                - generic [ref=e96]:
+                  - text: "Issued on:"
+                  - time [ref=e97]: 13/07/2026 - 18:03
+              - generic [ref=e98]:
+                - text: "|"
+                - generic "Reading time" [ref=e99]
+                - text: 3 min
+                - generic [ref=e102]: Reading time
+            - button "Share" [ref=e104] [cursor=pointer]
+          - figure "The powerful IG Metall union organised protests at Volkswagen sites last week after reports emerged of VW's plans to ramp up its job cuts, as well as potentially close four German factories © Jens SCHLÜTER / AFP/File" [ref=e109]:
+            - img "The powerful IG Metall union organised protests at Volkswagen sites last week after reports emerged of VW's plans to ramp up its job cuts, as well as potentially close four German factories" [ref=e111]
+          - generic [ref=e113]:
+            - paragraph [ref=e114]: The German car titan has come under intense pressure from US tariffs, slimmer profit margins from electric cars and above all intense competition in key market China, whose carmakers are now also increasingly exporting to Europe.
+            - paragraph [ref=e115]: Last week management at the 10-brand group began what could be a long and tough process of thrashing out job cuts in talks with the supervisory board as workers protested at plants nationwide.
+            - paragraph [ref=e116]: With pressure mounting for Europe's biggest carmaker to publicly outline its cost-saving plans, chief executive Oliver Blume told workers in the memo that the group must "act now" to safeguard its future.
+            - paragraph [ref=e117]: "\"We need to become more efficient, more robust and simpler. We must reduce our costs,\" he said."
+            - paragraph [ref=e118]: VW's costs are about 20 percent higher than competitors', Blume said, adding that overheads need to be cut to a "competitive level".
+            - paragraph [ref=e119]: "\"As half of our overheads stem from staff costs, a theoretical calculation -- assuming no change in labour costs -- would result in the loss of around 50,000 jobs,\" he said."
+            - paragraph [ref=e120]: This comes on top of 50,000 jobs that the carmaker is already in the process of cutting in Germany, about 35,000 of which will go at its namesake brand, under a 2024 deal with unions.
+            - figure "If Volkswagen were to cut 100,000 positions, it would be the biggest restructuring in the history of the global auto industry © Jens SCHLÜTER / AFP/File" [ref=e122]:
+              - img "If Volkswagen were to cut 100,000 positions, it would be the biggest restructuring in the history of the global auto industry" [ref=e124]
+            - paragraph [ref=e126]: VW is also the parent company of car brands ranging from SEAT to Audi and Porsche.
+            - paragraph [ref=e127]: If the group were to cut 100,000 positions, it would be the biggest restructuring in the history of the global auto industry, eclipsing the 50,000 job cuts General Motors made after it declared bankruptcy in 2009.
+            - paragraph [ref=e128]: Blume also confirmed the future of four German factories was uncertain.
+            - paragraph [ref=e129]: "\"The truth is also that, as things stand today, we cannot confirm that the Emden, Hanover, Zwickau and Neckarsulm plants will be able to operate competitively into the 2030s,\" he said."
+            - heading "Tough overhaul" [level=2] [ref=e130]
+            - paragraph [ref=e131]: Any restructuring is likely to be hard fought.
+            - paragraph [ref=e132]: Labour representatives and the German state of Lower Saxony, both of whom take a dim view of plant closures, together hold more than half the seats on the supervisory board.
+            - paragraph [ref=e133]: VW's Wolfsburg headquarters and several of its plants are in Lower Saxony.
+            - paragraph [ref=e134]: Unions have strongly criticised VW and Blume for unsettling employees by allowing media reports of mass job cuts to circulate without comment, demanding the CEO take a public stand.
+            - paragraph [ref=e135]: In the memo, Blume insisted leaks to the media had been unplanned and said that reports of looming cuts had "annoyed" him.
+            - paragraph [ref=e136]: "\"The disclosure of such confidential, sensitive information not only unsettles our workforce; it is also damaging to the business,\" he said."
+            - paragraph [ref=e137]: Some industry analysts have suggested that Volkswagen had deliberately publicised the number of 100,000 as a negotiating tactic, and that the final figure of cuts is likely to be lower.
+            - figure "Unions have strongly criticised VW chief executive Oliver Blume for unsettling employees by allowing media reports of mass job cuts to circulate without comment © Ronny HARTMANN / AFP/File" [ref=e139]:
+              - generic:
+                - img "Unions have strongly criticised VW chief executive Oliver Blume for unsettling employees by allowing media reports of mass job cuts to circulate without comment"
+            - paragraph [ref=e141]: Volkswagen is not alone among German carmakers in seeing its business suffer in recent times.
+            - paragraph [ref=e142]: BMW and Mercedes-Benz have also suffered falling profits, in particular due to increased competition from local rivals in China, the world's biggest auto market.
+            - paragraph [ref=e143]: Speaking on Monday, a spokesman for the IG Metall called Blume's memo "superficial" and said employees were still left in the dark.
+            - paragraph [ref=e144]: "\"Management's communication remains a disaster across the board,\" he said, adding that shop stewards were organising meetings at which Blume would be expected to take questions from staff in person."
+            - paragraph [ref=e145]: "\"The answers will determine the crucial question: whether the executive board intends to overcome the crisis with staff or against them,\" he said."
+            - paragraph [ref=e146]: "\"If the latter a proper fight is on the cards.\""
+            - paragraph [ref=e147]: © 2026 AFP
+        - generic [ref=e149]:
+          - complementary [ref=e150]:
+            - heading "Today's top stories" [level=2] [ref=e152]
+            - list [ref=e154]:
+              - listitem [ref=e155]:
+                - link [ref=e156] [cursor=pointer]:
+                  - /url: /en/middle-east/20260712-middle-east-live-us-strikes-iran-gulf-states-targeted-strait-hormuz
+                  - 'heading "Middle East live: US ‘reinstating’ Hormuz blockade, will charge 20% on cargo, Trump says" [level=2] [ref=e157]'
+                - generic [ref=e159]:
+                  - generic [ref=e160]: Live
+                  - generic [ref=e161]: Middle East
+              - listitem [ref=e163]:
+                - link [ref=e164] [cursor=pointer]:
+                  - /url: /en/asia-pacific/20260712-bangkok-pub-fire-kills-27-thailand
+                  - heading "Massive fire at Bangkok pub kills at least 27 people" [level=2] [ref=e165]
+                - generic [ref=e166]: Asia / Pacific
+              - listitem [ref=e172]:
+                - link [ref=e173] [cursor=pointer]:
+                  - /url: /en/culture/20260713-jurassic-park-star-sam-neill-dies-at-78
+                  - heading "Actor Sam Neill, star of 'Jurassic Park', dies at 78" [level=2] [ref=e174]
+                - generic [ref=e175]: Culture
+              - listitem [ref=e179]:
+                - link [ref=e180] [cursor=pointer]:
+                  - /url: /en/europe/20260713-ukrainian-drone-strikes-kill-at-least-3-wound-5-moscow-region
+                  - heading "Ukrainian drone strikes kill at least 3, wound 5 in Moscow region" [level=2] [ref=e181]
+                - generic [ref=e182]: Europe
+              - listitem [ref=e186]:
+                - link [ref=e187] [cursor=pointer]:
+                  - /url: /en/france/20260713-fontainebleau-forest-near-paris-very-virulent-wildfire
+                  - heading "Massive Fontainebleau wildfire near Paris ‘possibly intentional’, interior minister says" [level=2] [ref=e188]
+                - generic [ref=e189]: France
+          - generic [ref=e198]:
+            - generic [ref=e199]: Advertising
+            - button "Report this ad" [ref=e200] [cursor=pointer]
+        - complementary [ref=e203]:
+          - heading "Most read" [level=2] [ref=e205]
+          - list [ref=e207]:
+            - listitem [ref=e208]:
+              - generic [ref=e210]:
+                - generic [ref=e211]: "1"
+                - link [ref=e213] [cursor=pointer]:
+                  - /url: /en/asia-pacific/20260710-17th-century-king-new-anti-muslim-symbol-india-hindu-nationalists
+                  - heading "India's Hindu nationalists take 17th-century king as new anti-Muslim symbol" [level=2] [ref=e214]
+            - listitem [ref=e218]:
+              - generic [ref=e220]:
+                - generic [ref=e221]: "2"
+                - link [ref=e223] [cursor=pointer]:
+                  - /url: /en/sport/20260711-south-africa-2026-world-cup-midfielder-jayden-adams-dies-at-25
+                  - heading "South Africa 2026 World Cup midfielder Jayden Adams dies at 25" [level=2] [ref=e224]
+                - generic [ref=e225]: Sport
+            - listitem [ref=e229]:
+              - generic [ref=e231]:
+                - generic [ref=e232]: "3"
+                - link [ref=e234] [cursor=pointer]:
+                  - /url: /en/middle-east/20260711-live-trump-threatens-iran-after-khamenei-s-funeral-saw-open-calls-for-his-killing
+                  - heading "Mojtaba Khamenei vows to avenge slain father as Trump threatens to 'decimate' Iran" [level=2] [ref=e235]
+                - generic [ref=e237]:
+                  - generic [ref=e238]: As it happened
+                  - generic [ref=e239]: Middle East
+            - listitem [ref=e241]:
+              - generic [ref=e243]:
+                - generic [ref=e244]: "4"
+                - link [ref=e246] [cursor=pointer]:
+                  - /url: /en/middle-east/20260712-live-us-attacks-iran-over-ship-being-hit-in-strait-of-hormuz
+                  - heading "US military says 'traffic is flowing' through Strait of Hormuz despite Iran's claims" [level=2] [ref=e247]
+                - generic [ref=e249]:
+                  - generic [ref=e250]: As it happened
+                  - generic [ref=e251]: Middle East
+            - listitem [ref=e253]:
+              - generic [ref=e255]:
+                - generic [ref=e256]: "5"
+                - link [ref=e258] [cursor=pointer]:
+                  - /url: /en/france/20260711-paris-landmarks-to-close-early-as-france-swelters-under-third-heatwave-since-may
+                  - heading "Paris landmarks close early as France swelters under third heatwave since May" [level=2] [ref=e259]
+                - generic [ref=e260]: France
+            - listitem [ref=e266]:
+              - generic [ref=e268]:
+                - generic [ref=e269]: "6"
+                - link [ref=e271] [cursor=pointer]:
+                  - /url: /en/europe/20260710-prince-harry-visits-king-charles-iii-with-meghan-and-children-for-first-time-in-years
+                  - heading "Prince Harry visits King Charles III with Meghan and children for first time in years" [level=2] [ref=e272]
+                - generic [ref=e273]: Europe
+  - contentinfo [ref=e277]:
+    - generic [ref=e278]:
+      - generic [ref=e279]:
+        - generic [ref=e280]:
+          - generic [ref=e281]: Happening now
+          - list [ref=e282]:
+            - listitem [ref=e283]:
+              - link "USA" [ref=e284] [cursor=pointer]:
+                - /url: /en/tag/usa/
+            - listitem [ref=e285]:
+              - link "Iran war" [ref=e286] [cursor=pointer]:
+                - /url: /en/tag/iran-conflict/
+            - listitem [ref=e287]:
+              - link "Iran" [ref=e288] [cursor=pointer]:
+                - /url: /en/tag/iran/
+            - listitem [ref=e289]:
+              - link "Donald Trump" [ref=e290] [cursor=pointer]:
+                - /url: /en/tag/donald-trump/
+            - listitem [ref=e291]:
+              - link "espionage" [ref=e292] [cursor=pointer]:
+                - /url: /en/tag/espionage/
+        - group [ref=e293]:
+          - generic "International"
+          - list [ref=e295]:
+            - listitem [ref=e296]:
+              - link "USA" [ref=e297] [cursor=pointer]:
+                - /url: /en/tag/usa/
+            - listitem [ref=e298]:
+              - link "United Kingdom" [ref=e299] [cursor=pointer]:
+                - /url: /en/tag/united-kingdom/
+            - listitem [ref=e300]:
+              - link "Canada" [ref=e301] [cursor=pointer]:
+                - /url: /en/tag/canada/
+            - listitem [ref=e302]:
+              - link "Australia" [ref=e303] [cursor=pointer]:
+                - /url: /en/tag/australia/
+            - listitem [ref=e304]:
+              - link "Germany" [ref=e305] [cursor=pointer]:
+                - /url: /en/tag/germany/
+            - listitem [ref=e306]:
+              - link "India" [ref=e307] [cursor=pointer]:
+                - /url: /en/tag/india/
+            - listitem [ref=e308]:
+              - link "Netherlands" [ref=e309] [cursor=pointer]:
+                - /url: /en/tag/netherlands/
+            - listitem [ref=e310]:
+              - link "South Africa" [ref=e311] [cursor=pointer]:
+                - /url: /en/tag/south-africa/
+            - listitem [ref=e312]:
+              - link "Italy" [ref=e313] [cursor=pointer]:
+                - /url: /en/tag/italy/
+      - group [ref=e315]:
+        - generic "About France 24"
+        - list [ref=e317]:
+          - listitem [ref=e318]:
+            - link "Who are we?" [ref=e319] [cursor=pointer]:
+              - /url: /en/about-us
+          - listitem [ref=e320]:
+            - link "Ethics and transparency" [ref=e321] [cursor=pointer]:
+              - /url: https://www.francemediasmonde.com/en/our-commitments/ethics-and-transparency/
+          - listitem [ref=e322]:
+            - link "Press room" [ref=e323] [cursor=pointer]:
+              - /url: https://www.pressefmm.com/section/france-24/?lang=en
+          - listitem [ref=e324]:
+            - link "Contact France 24" [ref=e325] [cursor=pointer]:
+              - /url: https://www.francemm.com/en/contact?brand=f24
+          - listitem [ref=e326]:
+            - link "Report a problem with our content" [ref=e327] [cursor=pointer]:
+              - /url: https://www.francemm.com/en/contact?brand=f24&topic=edito
+          - listitem [ref=e328]:
+            - link "Report a technical issue" [ref=e329] [cursor=pointer]:
+              - /url: https://www.francemm.com/en/contact?brand=f24&topic=site
+          - listitem [ref=e330]:
+            - link "Advertising" [ref=e331] [cursor=pointer]:
+              - /url: https://www.francetvpub.fr/en/brands/france-24/
+          - listitem [ref=e332]:
+            - link "Content licensing" [ref=e333] [cursor=pointer]:
+              - /url: https://www.francemm.com/en/contact?brand=f24&topic=vente_contenu
+          - listitem [ref=e334]:
+            - link "Join us" [ref=e335] [cursor=pointer]:
+              - /url: https://recrutement.francemm.com
+      - group [ref=e337]:
+        - generic "France Médias Monde websites"
+        - list [ref=e339]:
+          - listitem [ref=e340]:
+            - link "RFI" [ref=e341] [cursor=pointer]:
+              - /url: https://www.rfi.fr/en/
+          - listitem [ref=e342]:
+            - link "Learn French" [ref=e343] [cursor=pointer]:
+              - /url: https://francaisfacile.rfi.fr/en/
+          - listitem [ref=e344]:
+            - link "RFI Instrumental" [ref=e345] [cursor=pointer]:
+              - /url: https://www.rfi-instrumental.com/en
+          - listitem [ref=e346]:
+            - link "MCD" [ref=e347] [cursor=pointer]:
+              - /url: https://www.mc-doualiya.com/
+          - listitem [ref=e348]:
+            - link "InfoMigrants" [ref=e349] [cursor=pointer]:
+              - /url: https://www.infomigrants.net/en/
+          - listitem [ref=e350]:
+            - link "ENTR" [ref=e351] [cursor=pointer]:
+              - /url: https://entr.net/en/
+          - listitem [ref=e352]:
+            - link "ZOA" [ref=e353] [cursor=pointer]:
+              - /url: https://www.zoa.media/
+          - listitem [ref=e354]:
+            - link "CFI" [ref=e355] [cursor=pointer]:
+              - /url: https://www.cfi.fr/en
+          - listitem [ref=e356]:
+            - link "Académie" [ref=e357] [cursor=pointer]:
+              - /url: https://academie.france24-mcd-rfi.com/en
+          - listitem [ref=e358]:
+            - link "France Médias Monde" [ref=e359] [cursor=pointer]:
+              - /url: https://www.francemediasmonde.com/en/
+      - generic [ref=e360]:
+        - generic [ref=e361]:
+          - generic [ref=e362]: Services
+          - list [ref=e363]:
+            - listitem [ref=e364]:
+              - link "Newsletters" [ref=e365] [cursor=pointer]:
+                - /url: https://emailing.france24.com/en/subscribe
+            - listitem [ref=e366]:
+              - link "RSS feeds" [ref=e367] [cursor=pointer]:
+                - /url: /en/rss-feeds
+            - listitem [ref=e368]:
+              - link "Watch France 24 on TV" [ref=e369] [cursor=pointer]:
+                - /url: https://howtowatch.france24.com/en/
+        - generic [ref=e370]:
+          - generic [ref=e371]: Application
+          - list [ref=e372]:
+            - listitem [ref=e373]:
+              - link "Download the France 24 app" [ref=e374] [cursor=pointer]:
+                - /url: /en/applications
+        - list [ref=e375]:
+          - listitem [ref=e376]:
+            - link "RFI" [ref=e377] [cursor=pointer]:
+              - /url: https://www.rfi.fr/en/
+          - listitem [ref=e381]:
+            - link "France 24" [ref=e382] [cursor=pointer]:
+              - /url: /en/
+          - listitem [ref=e386]:
+            - link "مونت كارلو الدولية / MCD" [ref=e387] [cursor=pointer]:
+              - /url: https://www.mc-doualiya.com/
+          - listitem [ref=e391]:
+            - link "France Médias Monde" [ref=e392] [cursor=pointer]:
+              - /url: https://www.francemediasmonde.com/en/
+      - list [ref=e397]:
+        - listitem [ref=e398]:
+          - link "Legal notice" [ref=e399] [cursor=pointer]:
+            - /url: https://www.francemm.com/en/legal-notice
+        - listitem [ref=e400]:
+          - 'link "Accessibility: partially compliant" [ref=e401] [cursor=pointer]':
+            - /url: /en/accessibility
+        - listitem [ref=e402]:
+          - link "Privacy" [ref=e403] [cursor=pointer]:
+            - /url: https://www.francemm.com/en/privacy
+        - listitem [ref=e404]:
+          - link "Cookies" [ref=e405] [cursor=pointer]:
+            - /url: https://www.francemm.com/en/cookies
+        - listitem [ref=e406]:
+          - link "Manage my privacy settings" [ref=e407] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=e408]:
+          - link "Notifications" [ref=e409] [cursor=pointer]:
+            - /url: https://www.france24.com/en/news-alerts-settings
+      - list [ref=e411]:
+        - listitem [ref=e412]:
+          - link "Facebook" [ref=e413] [cursor=pointer]:
+            - /url: https://f24.my/FBen
+        - listitem [ref=e414]:
+          - link "Bluesky" [ref=e415] [cursor=pointer]:
+            - /url: https://f24.my/BSen
+        - listitem [ref=e416]:
+          - link "Threads" [ref=e417] [cursor=pointer]:
+            - /url: https://f24.my/THen
+        - listitem [ref=e418]:
+          - link "Instagram" [ref=e419] [cursor=pointer]:
+            - /url: https://f24.my/IGen
+        - listitem [ref=e420]:
+          - link "YouTube" [ref=e421] [cursor=pointer]:
+            - /url: https://f24.my/YTen
+        - listitem [ref=e422]:
+          - link "TikTok" [ref=e423] [cursor=pointer]:
+            - /url: https://f24.my/TKen
+        - listitem [ref=e424]:
+          - link "WhatsApp" [ref=e425] [cursor=pointer]:
+            - /url: https://f24.my/WAen
+        - listitem [ref=e426]:
+          - link "Telegram" [ref=e427] [cursor=pointer]:
+            - /url: https://f24.my/TGen
+        - listitem [ref=e428]:
+          - link "SoundCloud" [ref=e429] [cursor=pointer]:
+            - /url: https://f24.my/SC
+        - listitem [ref=e430]:
+          - link "Google Discover" [ref=e431] [cursor=pointer]:
+            - /url: https://f24.my/GDen
+        - listitem [ref=e432]:
+          - link "Google News" [ref=e433] [cursor=pointer]:
+            - /url: https://f24.my/GN
+      - paragraph [ref=e434]:
+        - text: © 2026 Copyright France 24 - All rights reserved. France 24 is not responsible for the content of external websites. Audience ratings certified by ACPM.
+        - link "ACPM" [ref=e435] [cursor=pointer]:
+          - /url: https://www.acpm.fr/Support-Numerique/site/france24-com
+  - button "Close" [ref=e437] [cursor=pointer]
+  - generic:
+    - status
+    - region "Audio player"
