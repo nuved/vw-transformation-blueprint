@@ -217,11 +217,12 @@ func writeReply(c net.Conn, code byte) error {
 // would close the connection before the response had been copied back.
 func relay(a, b net.Conn) error {
 	var wg sync.WaitGroup
-	errs := make([]error, 2)
+	errc := make(chan error, 2)
 
-	cp := func(i int, dst, src net.Conn) {
+	cp := func(dst, src net.Conn) {
 		defer wg.Done()
 		_, err := io.Copy(dst, src)
+		errc <- err
 		// Half-close so the other end sees EOF rather than waiting for a
 		// timeout, while this direction's copy keeps running.
 		if cw, ok := dst.(interface{ CloseWrite() error }); ok {
@@ -229,18 +230,20 @@ func relay(a, b net.Conn) error {
 		} else {
 			_ = dst.Close()
 		}
-		errs[i] = err
 	}
 
 	wg.Add(2)
-	go cp(0, a, b)
-	go cp(1, b, a)
+	go cp(a, b)
+	go cp(b, a)
 	wg.Wait()
 
-	for _, err := range errs {
-		if err != nil && !errors.Is(err, net.ErrClosed) && !errors.Is(err, io.EOF) {
-			return fmt.Errorf("relay: %w", err)
-		}
+	// Only the direction that finished first carries a meaningful error. Once
+	// one side is done and the connection is being torn down, the other side's
+	// read is aborted as part of that teardown — reporting it would log an
+	// error on every normal request.
+	if err := <-errc; err != nil &&
+		!errors.Is(err, net.ErrClosed) && !errors.Is(err, io.EOF) {
+		return fmt.Errorf("relay: %w", err)
 	}
 	return nil
 }

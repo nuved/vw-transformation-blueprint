@@ -221,14 +221,14 @@ func (c *Config) Validate() error {
 }
 
 func (h *HopConfig) validate() error {
-	if _, err := decodeKey(h.PrivateKey); err != nil {
+	if _, err := KeyHex(h.PrivateKey); err != nil {
 		return fmt.Errorf("private_key: %w", err)
 	}
-	if _, err := decodeKey(h.Peer.PublicKey); err != nil {
+	if _, err := KeyHex(h.Peer.PublicKey); err != nil {
 		return fmt.Errorf("peer.public_key: %w", err)
 	}
 	if h.Peer.PresharedKey != "" {
-		if _, err := decodeKey(h.Peer.PresharedKey); err != nil {
+		if _, err := KeyHex(h.Peer.PresharedKey); err != nil {
 			return fmt.Errorf("peer.preshared_key: %w", err)
 		}
 	}
@@ -267,7 +267,7 @@ func (a *AWGConfig) validate() error {
 		return errors.New("awg: jc is set but jmax is 0, so every junk packet would be empty")
 	}
 	if a.HeaderProtectionKey != "" {
-		if _, err := decodeKey(a.HeaderProtectionKey); err != nil {
+		if _, err := KeyHex(a.HeaderProtectionKey); err != nil {
 			return fmt.Errorf("awg.header_protection_key: %w", err)
 		}
 		// Header protection uses S1-S4 crypto padding as its nonce, so each
@@ -437,9 +437,9 @@ func splitEndpoint(s string) (host string, port uint16, err error) {
 	return host, uint16(p), nil
 }
 
-// decodeKey accepts a WireGuard key as base64 (the wg-quick form) or hex (the
-// UAPI form) and returns it as hex, which is what IpcSet wants.
-func decodeKey(s string) (string, error) {
+// KeyHex accepts a WireGuard key as base64 (the wg-quick form) or hex (the UAPI
+// form) and returns it as hex, which is what IpcSet wants.
+func KeyHex(s string) (string, error) {
 	s = strings.TrimSpace(s)
 	if s == "" {
 		return "", errors.New("key is empty")

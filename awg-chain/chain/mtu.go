@@ -87,7 +87,7 @@ func PlanMTU(cfg *Config, endpointIsV6 []bool) (*MTUPlan, error) {
 		}
 
 		ipHdr := ipHeaderBytes(v6)
-		overhead := hopOverhead(v6, h.AWG.S4)
+		overhead := HopOverhead(v6, h.AWG.S4)
 
 		hm := HopMTU{
 			Name:       h.Name,
@@ -179,12 +179,16 @@ func ipHeaderBytes(v6 bool) int {
 	return ipv4HeaderBytes
 }
 
-// hopOverhead is the per-packet cost of one AmneziaWG layer whose endpoint is
+// HopOverhead is the per-packet cost of one AmneziaWG layer whose endpoint is
 // of the given family and whose profile prepends s4 bytes of transport padding.
 //
 // Content padding and random trailers are deliberately excluded: both are
 // clamped to the device MTU in device/send.go, so they pad small packets up
 // rather than pushing full-size packets over. They cost nothing in MTU budget.
-func hopOverhead(endpointIsV6 bool, s4 int) int {
+//
+// It is exported because anyone standing up the server side of a cascade needs
+// the same arithmetic: a relay whose MTU does not match the client hop it
+// terminates will drop exactly the large packets.
+func HopOverhead(endpointIsV6 bool, s4 int) int {
 	return ipHeaderBytes(endpointIsV6) + udpHeaderBytes + transportHeaderBytes + poly1305TagBytes + s4
 }

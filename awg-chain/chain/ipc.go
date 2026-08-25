@@ -17,7 +17,7 @@ import (
 func (h *HopConfig) ipcString(endpoint netip.AddrPort, listenPort uint16) (string, error) {
 	var b strings.Builder
 
-	priv, err := decodeKey(h.PrivateKey)
+	priv, err := KeyHex(h.PrivateKey)
 	if err != nil {
 		return "", fmt.Errorf("hop %q: private_key: %w", h.Name, err)
 	}
@@ -28,14 +28,14 @@ func (h *HopConfig) ipcString(endpoint netip.AddrPort, listenPort uint16) (strin
 		return "", fmt.Errorf("hop %q: %w", h.Name, err)
 	}
 
-	pub, err := decodeKey(h.Peer.PublicKey)
+	pub, err := KeyHex(h.Peer.PublicKey)
 	if err != nil {
 		return "", fmt.Errorf("hop %q: peer.public_key: %w", h.Name, err)
 	}
 	fmt.Fprintf(&b, "public_key=%s\n", pub)
 
 	if h.Peer.PresharedKey != "" {
-		psk, err := decodeKey(h.Peer.PresharedKey)
+		psk, err := KeyHex(h.Peer.PresharedKey)
 		if err != nil {
 			return "", fmt.Errorf("hop %q: peer.preshared_key: %w", h.Name, err)
 		}
@@ -97,9 +97,9 @@ func (a *AWGConfig) writeIPC(b *strings.Builder) error {
 	writeStr("i5", a.I5)
 
 	if a.HeaderProtectionKey != "" {
-		// The device parses this key as hex; decodeKey normalises the base64
+		// The device parses this key as hex; KeyHex normalises the base64
 		// form people copy out of an Amnezia config.
-		hpk, err := decodeKey(a.HeaderProtectionKey)
+		hpk, err := KeyHex(a.HeaderProtectionKey)
 		if err != nil {
 			return fmt.Errorf("awg.header_protection_key: %w", err)
 		}

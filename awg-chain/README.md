@@ -72,6 +72,54 @@ rather than on the local network.
 See [`examples/iran-germany-home.yaml`](examples/iran-germany-home.yaml) for a
 fully commented three-hop configuration.
 
+## See it work, without three servers
+
+```
+go run ./cmd/awg-chain-demo
+```
+
+This stands up the whole topology in one process — client, a Tehran relay, a
+German relay, a home machine, a DNS server and a website — and fetches a page
+through it with an ordinary `net/http` client over an ordinary SOCKS5 proxy.
+
+```
+building the topology
+  Tehran relay   host socket 127.0.0.1:37040, mtu 1424
+  German relay   socket inside the Tehran tunnel at 10.10.0.1:52820, mtu 1364
+  home machine   socket inside the German tunnel at [fd00:20::1]:51820 over IPv6, mtu 1284
+  10.30.0.1 serves the site and DNS inside the home tunnel
+
+bringing the chain up
+  hops on a host socket: tehran
+  hops inside another tunnel: germany, home
+
+GET http://demo.awgchain.internal/
+  the hostname goes to the proxy as a name, not an address:
+  it is resolved by 10.30.0.1:53, on the far side of three tunnels
+200 OK
+
+hops with a socket on this host: 1 (tehran)
+hops that can only send through the hop below: 2 (germany, home)
+```
+
+Three things are worth reading out of that output:
+
+- **One host socket.** The demo inspects each hop's `conn.Bind` type. Exactly
+  one is a `conn.StdNetBind`; the other two are `chain.StackBind` and cannot
+  send a packet except through the hop below. That is the cascade property,
+  asserted rather than asserted-to.
+- **The name was resolved three tunnels away.** The site's hostname exists only
+  in a DNS server bound inside the last tunnel. A page came back, so the lookup
+  cannot have happened locally.
+- **256 KB also crossed it**, over a 1284-byte exit MTU — so the MTU budget
+  holds for real traffic, not just handshakes.
+
+It is a demonstration, not a deployment: all four parties run in one process and
+the "public" addresses are private ranges on loopback. What is real is the code
+path — every packet is encrypted three times and each relay above the first has
+its socket inside the previous relay's tunnel. `go test ./demo/` runs the same
+thing as a test, so the browsing path cannot break silently.
+
 ## What `check` catches
 
 Cascades fail in ways a single tunnel cannot, and they fail quietly. `check`
@@ -111,6 +159,8 @@ exit MTU: 1284
 | `chain/mtu.go` | The per-hop MTU budget, derived from the wire format. |
 | `chain/profile.go` | Per-deployment obfuscation profile generation. |
 | `socks5/` | The default exit: a CONNECT proxy that fails closed. |
+| `relay/` | The server side of a hop, in process — on a host socket or inside another relay's tunnel. |
+| `demo/` | The whole topology plus a website, so the path can be seen working. |
 | `patches/` | A verified fix for an upstream bug this project hit. See below. |
 
 ## Tests
@@ -118,10 +168,12 @@ exit MTU: 1284
 `go test ./...` builds a real three-hop cascade in process — client, two relays
 and a final server, each relay bound *inside* the previous relay's tunnel — and
 pushes 256 KB of TCP through it, then the same payload again through the SOCKS5
-exit. The last link is reached over an IPv6 endpoint, which is the case the MTU
-arithmetic most easily gets wrong. Nothing is mocked: if a packet ever escaped a
-layer there would be no host socket for it to arrive on, and the test would
-fail.
+exit. `./demo` additionally fetches a real website through the chain with DNS
+resolved at the far end. The last link is reached over an IPv6 endpoint, which
+is the case the MTU arithmetic most easily gets wrong.
+
+Nothing is mocked: if a packet ever escaped a layer there would be no host
+socket for it to arrive on, and the test would fail.
 
 ## An upstream bug found on the way
 

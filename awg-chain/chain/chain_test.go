@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-package chain
+package chain_test
 
 import (
 	"bytes"
@@ -15,6 +15,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/nuved/awg-chain/chain"
+	"github.com/nuved/awg-chain/relay"
 	"github.com/nuved/awg-chain/socks5"
 )
 
@@ -34,10 +36,10 @@ h4=1355584078
 // exists for — client -> relay A -> relay B -> final server — entirely in
 // process, and pushes a payload much larger than one MTU through it.
 //
-// Every server above the first is bound *inside* the previous server's tunnel,
-// so the test fails if a packet ever escapes a layer: there is no host socket
-// it could arrive on. The last link is reached over an IPv6 endpoint, which is
-// the case the MTU arithmetic most easily gets wrong.
+// Every relay above the first is bound *inside* the previous relay's tunnel, so
+// the test fails if a packet ever escapes a layer: there is no host socket it
+// could arrive on. The last link is reached over an IPv6 endpoint, which is the
+// case the MTU arithmetic most easily gets wrong.
 func TestChainCarriesTrafficThroughThreeHops(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
@@ -49,9 +51,9 @@ func TestChainCarriesTrafficThroughThreeHops(t *testing.T) {
 
 	const pathMTU = 1500
 	var (
-		hop0MTU = pathMTU - hopOverhead(false, 20) // v4 endpoint, s4=20
-		hop1MTU = hop0MTU - hopOverhead(false, 0)  // v4 endpoint
-		hop2MTU = hop1MTU - hopOverhead(true, 0)   // v6 endpoint
+		hop0MTU = pathMTU - chain.HopOverhead(false, 20) // v4 endpoint, s4=20
+		hop1MTU = hop0MTU - chain.HopOverhead(false, 0)  // v4 endpoint
+		hop2MTU = hop1MTU - chain.HopOverhead(true, 0)   // v6 endpoint
 	)
 
 	var (
@@ -72,39 +74,86 @@ func TestChainCarriesTrafficThroughThreeHops(t *testing.T) {
 
 	// Relay A: on the host loopback, the only server the censor's network can
 	// see. Carries 10.10.0.0/24 for the client.
-	a := newHostNode(t, "relayA", []netip.Addr{relayAAddr}, hop0MTU, relayAPort,
-		serverIPC(relayA.priv, relayAPort, client0.pub, []string{hop0Addr.String() + "/32"}, layer0ServerAWG))
+	a, err := relay.NewHost(relay.Config{
+		Name:       "relayA",
+		PrivateKey: relayA.Private,
+		ListenPort: relayAPort,
+		Address:    []netip.Addr{relayAAddr},
+		MTU:        hop0MTU,
+		AWG:        layer0ServerAWG,
+		Logger:     testLogger(t, "relayA"),
+		Peers: []relay.Peer{{
+			PublicKey:  client0.Public,
+			AllowedIPs: []string{hop0Addr.String() + "/32"},
+		}},
+	})
+	if err != nil {
+		t.Fatalf("start relayA: %v", err)
+	}
+	t.Cleanup(func() { a.Close() })
 
 	// Relay B: its socket exists only inside relay A's tunnel.
-	b := newInTunnelNode(t, "relayB", a, relayAAddr, []netip.Addr{relayBAddr}, hop1MTU, relayBPort,
-		serverIPC(relayB.priv, relayBPort, client1.pub, []string{hop1Addr.String() + "/128"}, ""))
+	b, err := relay.NewInTunnel(relay.Config{
+		Name:       "relayB",
+		PrivateKey: relayB.Private,
+		ListenPort: relayBPort,
+		Address:    []netip.Addr{relayBAddr},
+		MTU:        hop1MTU,
+		Logger:     testLogger(t, "relayB"),
+		Peers: []relay.Peer{{
+			PublicKey:  client1.Public,
+			AllowedIPs: []string{hop1Addr.String() + "/128"},
+		}},
+	}, a, relayAAddr)
+	if err != nil {
+		t.Fatalf("start relayB: %v", err)
+	}
+	t.Cleanup(func() { b.Close() })
 
 	// Final server: reachable only inside relay B's tunnel, over IPv6.
-	f := newInTunnelNode(t, "final", b, relayBAddr, []netip.Addr{finalAddr}, hop2MTU, finalPort,
-		serverIPC(final.priv, finalPort, client2.pub, []string{hop2Addr.String() + "/32"}, ""))
+	f, err := relay.NewInTunnel(relay.Config{
+		Name:       "final",
+		PrivateKey: final.Private,
+		ListenPort: finalPort,
+		Address:    []netip.Addr{finalAddr},
+		MTU:        hop2MTU,
+		Logger:     testLogger(t, "final"),
+		Peers: []relay.Peer{{
+			PublicKey:  client2.Public,
+			AllowedIPs: []string{hop2Addr.String() + "/32"},
+		}},
+	}, b, relayBAddr)
+	if err != nil {
+		t.Fatalf("start final: %v", err)
+	}
+	t.Cleanup(func() { f.Close() })
 
-	echo := startEchoServer(t, f, netip.AddrPortFrom(finalAddr, echoPort))
+	ln, err := f.Net().ListenTCPAddrPort(netip.AddrPortFrom(finalAddr, echoPort))
+	if err != nil {
+		t.Fatalf("listen on the final server: %v", err)
+	}
+	echo := startEchoServer(t, ln)
 
 	cfg := buildClientConfig(t, clientChainParams{
 		pathMTU:   pathMTU,
-		hop0Key:   client0.priv,
+		hop0Key:   client0.Private,
 		hop0Addr:  hop0Addr,
-		hop0Peer:  relayA.pub,
-		hop0Point: netip.AddrPortFrom(netip.MustParseAddr("127.0.0.1"), a.port),
+		hop0Peer:  relayA.Public,
+		hop0Point: netip.AddrPortFrom(netip.MustParseAddr("127.0.0.1"), a.Port()),
 		hop0Allow: "10.10.0.0/24",
-		hop1Key:   client1.priv,
+		hop1Key:   client1.Private,
 		hop1Addr:  hop1Addr,
-		hop1Peer:  relayB.pub,
+		hop1Peer:  relayB.Public,
 		hop1Point: netip.AddrPortFrom(relayAAddr, relayBPort),
 		hop1Allow: "fd00:2::/64",
-		hop2Key:   client2.priv,
+		hop2Key:   client2.Private,
 		hop2Addr:  hop2Addr,
-		hop2Peer:  final.pub,
+		hop2Peer:  final.Public,
 		hop2Point: netip.AddrPortFrom(relayBAddr, finalPort),
 		hop2Allow: "10.30.0.0/24",
 	})
 
-	ch, err := Dial(ctx, cfg, Options{
+	ch, err := chain.Dial(ctx, cfg, chain.Options{
 		Logger:           testLogger(t, "client"),
 		HandshakeTimeout: 30 * time.Second,
 	})
@@ -136,6 +185,7 @@ func TestChainCarriesTrafficThroughThreeHops(t *testing.T) {
 	if !bytes.Equal(got, payload) {
 		t.Fatalf("echoed %d bytes, differs from the %d bytes sent", len(got), len(payload))
 	}
+
 	// The same destination through the SOCKS5 exit an operator actually runs,
 	// so the published entry point is covered end to end and not just the
 	// library call underneath it.
@@ -150,7 +200,7 @@ func TestChainCarriesTrafficThroughThreeHops(t *testing.T) {
 	// Every hop must have handshaked: a chain that reports success with an
 	// unestablished inner hop would be forwarding into a black hole.
 	for i, h := range ch.Hops() {
-		ok, err := hasHandshaked(h.Device)
+		ok, err := h.Handshaked()
 		if err != nil {
 			t.Fatalf("hop %d %q: read state: %v", i, h.Name, err)
 		}
@@ -185,9 +235,9 @@ hops:
       public_key: %s
       endpoint: 203.0.113.9:51820
       allowed_ips: [0.0.0.0/0]
-`, k0.priv, p0.pub, k1.priv, p1.pub)
+`, k0.Private, p0.Public, k1.Private, p1.Public)
 
-	_, err := ParseConfig([]byte(yaml))
+	_, err := chain.ParseConfig([]byte(yaml))
 	if err == nil {
 		t.Fatal("expected an error: hop \"relay\" cannot carry 203.0.113.9")
 	}
@@ -220,9 +270,9 @@ hops:
       public_key: %s
       endpoint: "[2001:db8::1]:51820"
       allowed_ips: [0.0.0.0/0]
-`, k0.priv, p0.pub, k1.priv, p1.pub)
+`, k0.Private, p0.Public, k1.Private, p1.Public)
 
-	_, err := ParseConfig([]byte(yaml))
+	_, err := chain.ParseConfig([]byte(yaml))
 	if err == nil {
 		t.Fatal("expected an error: hop \"germany\" has no IPv6 address")
 	}
@@ -244,7 +294,7 @@ type clientChainParams struct {
 // buildClientConfig renders the client side as YAML so that the parser,
 // validator and UAPI generator are all exercised by the end-to-end test rather
 // than bypassed by constructing structs directly.
-func buildClientConfig(t *testing.T, p clientChainParams) *Config {
+func buildClientConfig(t *testing.T, p clientChainParams) *chain.Config {
 	t.Helper()
 
 	yaml := fmt.Sprintf(`
@@ -294,14 +344,14 @@ hops:
 		p.hop2Key, p.hop2Addr, p.hop2Peer, p.hop2Point, p.hop2Allow,
 	)
 
-	cfg, err := ParseConfig([]byte(yaml))
+	cfg, err := chain.ParseConfig([]byte(yaml))
 	if err != nil {
 		t.Fatalf("parse generated config: %v\n%s", err, yaml)
 	}
 	return cfg
 }
 
-func roundTripThroughChain(ctx context.Context, t *testing.T, ch *Chain, dst netip.AddrPort, payload []byte) []byte {
+func roundTripThroughChain(ctx context.Context, t *testing.T, ch *chain.Chain, dst netip.AddrPort, payload []byte) []byte {
 	t.Helper()
 
 	exit := ch.Exit()
@@ -340,7 +390,7 @@ func roundTripThroughChain(ctx context.Context, t *testing.T, ch *Chain, dst net
 
 // roundTripThroughSOCKS5 starts the package's SOCKS5 exit over the chain and
 // echoes a payload through it, speaking enough of RFC 1928 to be a real client.
-func roundTripThroughSOCKS5(ctx context.Context, t *testing.T, ch *Chain, dst netip.AddrPort, payload []byte) []byte {
+func roundTripThroughSOCKS5(ctx context.Context, t *testing.T, ch *chain.Chain, dst netip.AddrPort, payload []byte) []byte {
 	t.Helper()
 
 	ln, err := net.Listen("tcp", "127.0.0.1:0")

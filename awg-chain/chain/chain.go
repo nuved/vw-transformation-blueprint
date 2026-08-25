@@ -58,6 +58,11 @@ type Hop struct {
 	tunDev tun.Device
 }
 
+// Handshaked reports whether this hop has completed a handshake with its peer.
+// A hop that stops reporting one has lost its tunnel, and every hop above it is
+// carrying traffic into a black hole.
+func (h *Hop) Handshaked() (bool, error) { return hasHandshaked(h.Device) }
+
 // Chain is a running cascade of AmneziaWG tunnels.
 type Chain struct {
 	cfg  *Config
@@ -114,7 +119,7 @@ func Dial(ctx context.Context, cfg *Config, opts Options) (c *Chain, err error) 
 			return nil, err
 		}
 
-		overhead := hopOverhead(endpoint.Addr().Is6(), hc.AWG.S4)
+		overhead := HopOverhead(endpoint.Addr().Is6(), hc.AWG.S4)
 		mtu := outerMTU - overhead
 		if mtu <= 0 {
 			return nil, fmt.Errorf(

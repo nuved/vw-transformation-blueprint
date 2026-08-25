@@ -67,14 +67,10 @@ func dialAndGreet(t *testing.T, addr string) net.Conn {
 func TestConnectPassesDomainToDialer(t *testing.T) {
 	got := make(chan string, 1)
 
-	addr := startServer(t, dialerFunc(func(_ context.Context, network, address string) (net.Conn, error) {
+	echo := startEcho(t)
+	addr := startServer(t, dialerFunc(func(ctx context.Context, network, address string) (net.Conn, error) {
 		got <- network + " " + address
-		client, server := net.Pipe()
-		go func() {
-			defer server.Close()
-			_, _ = io.Copy(server, server)
-		}()
-		return client, nil
+		return new(net.Dialer).DialContext(ctx, "tcp", echo)
 	}))
 
 	c := dialAndGreet(t, addr)
@@ -107,13 +103,9 @@ func TestConnectPassesDomainToDialer(t *testing.T) {
 // TestConnectRelaysBothDirections covers the half-close case: a client that
 // finishes sending must still receive the whole response.
 func TestConnectRelaysBothDirections(t *testing.T) {
-	addr := startServer(t, dialerFunc(func(_ context.Context, _, _ string) (net.Conn, error) {
-		client, server := net.Pipe()
-		go func() {
-			defer server.Close()
-			_, _ = io.Copy(server, server)
-		}()
-		return client, nil
+	echo := startEcho(t)
+	addr := startServer(t, dialerFunc(func(ctx context.Context, _, _ string) (net.Conn, error) {
+		return new(net.Dialer).DialContext(ctx, "tcp", echo)
 	}))
 
 	c := dialAndGreet(t, addr)
@@ -202,3 +194,33 @@ func discardLogger(t *testing.T) *log.Logger {
 type writerFunc func(p []byte) (int, error)
 
 func (f writerFunc) Write(p []byte) (int, error) { return f(p) }
+
+// startEcho runs a TCP echo server on loopback and returns its address.
+//
+// A real TCP connection rather than net.Pipe, because the proxy half-closes
+// each direction as it finishes and net.Pipe has no CloseWrite: the fallback
+// would tear the whole connection down mid-transfer, which is not what happens
+// against the conns the proxy actually gets.
+func startEcho(t *testing.T) string {
+	t.Helper()
+
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen for echo: %v", err)
+	}
+	t.Cleanup(func() { ln.Close() })
+
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer c.Close()
+				_, _ = io.Copy(c, c)
+			}()
+		}
+	}()
+	return ln.Addr().String()
+}
