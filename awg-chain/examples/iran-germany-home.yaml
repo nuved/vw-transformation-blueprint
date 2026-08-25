@@ -1,0 +1,172 @@
+# Iran -> Germany -> home, over one visible connection.
+#
+# What an observer inside Iran sees: one UDP flow from the client to the Tehran
+# relay, obfuscated by hop 0's profile. The German relay and the home network
+# never appear — their addresses are inside the encrypted payload, and their
+# hostnames are resolved through the tunnel rather than by a local resolver.
+#
+# EVERY KEY BELOW IS A THROWAWAY, GENERATED SO THAT THIS FILE PASSES
+# `awg-chain check` AS SHIPPED. They are public in this repository and give no
+# security whatsoever. Replace all of them before the chain touches a real
+# server. `awg-chain genkey` makes a private key,
+# `awg-chain pubkey` derives the public one, and `awg-chain genprofile ingress`
+# makes an obfuscation profile that is not shared with any other deployment.
+#
+# Validate before running:  awg-chain check examples/iran-germany-home.yaml
+
+# The MTU of the client's own link to the first relay. 1500 for Ethernet,
+# 1492 for PPPoE, 1400 is a safe guess on an unknown mobile network. Getting
+# this wrong is the most common cause of "handshake works, big pages hang".
+path_mtu: 1500
+
+exit:
+  # A local SOCKS5 proxy: no root, no routing changes, and if the chain drops,
+  # applications fail to connect instead of falling back to the open network.
+  mode: socks5
+  listen: 127.0.0.1:1080
+
+hops:
+  # ---------------------------------------------------------------- hop 0 ---
+  # The Tehran relay. This is the only hop a censor can observe, so it is the
+  # only hop that carries obfuscation. Write its endpoint as a literal IP:
+  # resolving a hostname here would put the relay's name in a plaintext DNS
+  # query on exactly the network the chain is meant to hide from.
+  - name: tehran
+    # This hop's packets cross the client's own Iranian network in the open.
+    transit: censored
+    private_key: oEjkMoxbvhj1yuMI/0PfsGfEsxBwSIeoGRqb2Pr/u3Y=
+    address:
+      - 10.10.0.2/32
+    # A DNS server inside this hop, used only to resolve the *next* hop's
+    # endpoint. Without it, hop 1's endpoint must be a literal IP.
+    dns:
+      - 10.10.0.1
+    peer:
+      public_key: Lfhq5aF06gDfNgG/oJmMmSmIefZ4PGsnHz5zFPoHsjI=
+      endpoint: 203.0.113.7:51820
+      # Must cover the German relay's public address, or hop 1's handshake is
+      # dropped here and the chain never comes up. `awg-chain check` verifies
+      # this for you.
+      allowed_ips:
+        - 0.0.0.0/0
+        - ::/0
+      # A range, not a fixed beat: the device re-draws it on every reset, so
+      # the keepalives do not arrive on a metronome.
+      persistent_keepalive: "20-30"
+    awg:
+      # Replace with your own — `awg-chain genprofile ingress`.
+      jc: 6
+      jmin: 40
+      jmax: 70
+      s1: 108
+      s2: 114
+      s3: 22
+      # S4 is the only padding that costs data MTU — it is prepended to every
+      # transport packet. 16 leaves the three-hop exit MTU above the 1280-byte
+      # IPv6 minimum; raising it to 44 drops the exit to 1256 and silently
+      # breaks IPv6. `awg-chain check` catches that.
+      s4: 16
+      h1: "3713137079"
+      h2: "2894847511"
+      h3: "171232788"
+      h4: "4230431616"
+      # Looks like the opening bytes of a TLS ClientHello rather than something
+      # with no precedent on the network.
+      i1: "<b 0x16030100e1><r 225>"
+      header_protection_key: OK/NWgvG2ltSYReK1et+h5sqmpn9o2m66Fqt/ehE5kg=
+      # Breaks the length correlation between what enters the tunnel and what
+      # leaves it. Free in MTU terms: it pads small packets, never large ones.
+      content_padding_addition: 0-64
+
+  # ---------------------------------------------------------------- hop 1 ---
+  # The German relay, reached *through* the Tehran tunnel. Its address is
+  # ordinary internet routing from Tehran's point of view; from the client's it
+  # is unreachable except inside hop 0.
+  #
+  # READ THIS BEFORE COPYING: hop 0 protects this hop's packets only as far as
+  # the Tehran relay. That relay decrypts them and forwards them onward as they
+  # are, so from Tehran to Germany these datagrams are on the wire in their own
+  # right — across the Iranian international gateway, the most heavily filtered
+  # segment of the entire path. Without a profile of its own this hop puts an
+  # unpadded 148-byte WireGuard handshake onto exactly that link.
+  # chain/exposure_test.go measures it.
+  #
+  # This hop also needs an IPv6 address because the next hop's endpoint is IPv6.
+  - name: germany
+    transit: censored
+    private_key: wNkkpkZJVKNC/+QlsDL89okmLuMRCcbgAIsdX2aVx00=
+    address:
+      - 10.20.0.2/32
+      - fd00:20::2/128
+    dns:
+      - 10.20.0.1
+    peer:
+      public_key: 4K7ATsENVKLcQd2YiB/oS1LyDUUF68QaJBHKJGeihCY=
+      # May be a hostname: it is resolved through hop 0's DNS, inside the
+      # tunnel, so the name never reaches an Iranian resolver.
+      endpoint: 198.51.100.9:51820
+      # Must cover the home network's IPv6 address. The German relay also needs
+      # working IPv6 egress — without it this hop carries ::/0 into a black hole.
+      allowed_ips:
+        - 0.0.0.0/0
+        - ::/0
+      # A range, not a fixed beat: the device re-draws it on every reset, so
+      # the keepalives do not arrive on a metronome.
+      persistent_keepalive: "20-30"
+    awg:
+      # `awg-chain genprofile light` — every countermeasure that costs no data
+      # MTU. S1-S3 pad the handshake, response and cookie messages only; they
+      # never touch a data packet, so hiding the 148/92-byte handshake pair on
+      # the international link is free. Header protection is left out because it
+      # requires S4 >= 12, and S4 is prepended to every transport packet: paying
+      # it here would drop the exit MTU below the 1280-byte IPv6 minimum.
+      jc: 5
+      jmin: 48
+      jmax: 158
+      s1: 68
+      s2: 73
+      s3: 16
+      h1: "2082665853"
+      h2: "1120311343"
+      h3: "3921956172"
+      h4: "1613128352"
+      i1: "<b 0x16030100e2><r 226>"
+      content_padding_addition: 0-64
+      rekey_after_time: 100-140
+      rekey_timeout: 4-7
+      keepalive_timeout: 8-13
+
+  # ---------------------------------------------------------------- hop 2 ---
+  # The machine at home, on its IPv6 address, reached through Germany.
+  #
+  # This hop's packets travel unwrapped from the German relay to your home ISP.
+  # That is German transit and your own ISP, not a censor — hence `trusted`, and
+  # headers only. If your home is itself on a filtered network, change this to
+  # `censored` and give it a `light` profile: it costs no MTU, only the junk
+  # packets' bandwidth, which has to cross both links below it.
+  - name: home
+    transit: trusted
+    private_key: 0FpnelRoX0I3GoKtDMoayvwIbEGaCdWAamYsDQ9uzks=
+    address:
+      - 10.30.0.2/32
+      - fd00:30::2/128
+    # The DNS applications will use. A resolver on the home network keeps
+    # lookups off the relays entirely.
+    dns:
+      - 10.30.0.1
+    peer:
+      public_key: XW4IXfelE9kPyobXbpa2f5uAC4J+iv4BX/tiMcCJPjk=
+      # A residential IPv6 prefix is usually stable but not guaranteed. If it
+      # rotates, use a hostname here: it is resolved through hop 1's DNS.
+      endpoint: "[2001:db8:1234:5678::1]:51820"
+      allowed_ips:
+        - 0.0.0.0/0
+        - ::/0
+      # A range, not a fixed beat: the device re-draws it on every reset, so
+      # the keepalives do not arrive on a metronome.
+      persistent_keepalive: "20-30"
+    awg:
+      h1: "2470217621"
+      h2: "1391478266"
+      h3: "3620744912"
+      h4: "912084657"

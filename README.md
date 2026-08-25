@@ -23,6 +23,15 @@ statutory deadlines.
 | `research/` | Evidence base — one file per question, every figure with a source URL and verification vote |
 | `vw-transformation-blueprint.html` | Source of the bilingual (EN/DE) web page presenting the blueprint |
 
+## Unrelated: `awg-chain/`
+
+`awg-chain/` is a separate, self-contained Go module that has nothing to do with
+the blueprint above. It implements cascaded (multi-hop) AmneziaWG tunnels on top
+of [`amneziawg-go`](https://github.com/amnezia-vpn/amneziawg-go). It lives here
+only because this was the repository available when it was written; it is meant
+to be moved into a fork of `amneziawg-go`, or published on its own. See
+[`awg-chain/README.md`](awg-chain/README.md).
+
 ## Language
 
 Deliverable is bilingual: English and German (negotiation-grade vocabulary —
