@@ -1,0 +1,95 @@
+diff --git a/conn/bind_std.go b/conn/bind_std.go
+index 6908ba8..64f8105 100644
+--- a/conn/bind_std.go
++++ b/conn/bind_std.go
+@@ -153,6 +153,7 @@ func (s *StdNetBind) Open(uport uint16) ([]ReceiveFunc, uint16, error) {
+ again:
+ 	port := int(uport)
+ 	var v4conn, v6conn *net.UDPConn
++	var v6port int
+ 	var v4pc *ipv4.PacketConn
+ 	var v6pc *ipv6.PacketConn
+ 
+@@ -162,7 +163,16 @@ again:
+ 	}
+ 
+ 	// Listen on the same port as we're using for ipv4.
+-	v6conn, port, err = listenNet("udp6", port)
++	//
++	// Take the port from the ipv6 listener only if it actually came up.
++	// listenNet reports a port of 0 alongside its error, so assigning it
++	// unconditionally discards the port the ipv4 listener already bound. On a
++	// host without IPv6 that leaves Open returning port 0 for a socket that is
++	// bound and serving: device.net.port stays 0, so the interface reports no
++	// listen port, and the next BindUpdate - triggered by any route change -
++	// rebinds to a fresh random port, silently breaking every peer's return
++	// path until they handshake again.
++	v6conn, v6port, err = listenNet("udp6", port)
+ 	if uport == 0 && errors.Is(err, syscall.EADDRINUSE) && tries < 100 {
+ 		v4conn.Close()
+ 		tries++
+@@ -172,6 +182,9 @@ again:
+ 		v4conn.Close()
+ 		return nil, 0, err
+ 	}
++	if v6conn != nil {
++		port = v6port
++	}
+ 	var fns []ReceiveFunc
+ 	if v4conn != nil {
+ 		s.ipv4TxOffload, s.ipv4RxOffload = supportsUDPOffload(v4conn)
+diff --git a/conn/bind_std_port_test.go b/conn/bind_std_port_test.go
+new file mode 100644
+index 0000000..5013b37
+--- /dev/null
++++ b/conn/bind_std_port_test.go
+@@ -0,0 +1,49 @@
++/* SPDX-License-Identifier: MIT
++ *
++ * Copyright (C) 2017-2025 WireGuard LLC. All Rights Reserved.
++ */
++
++package conn
++
++import "testing"
++
++// TestStdNetBindOpenReportsBoundPort covers a host where udp6 cannot be
++// listened on at all. The ipv4 socket is bound and serving, so Open must report
++// its port: a zero here propagates to device.net.port, which makes the
++// interface report no listen port and makes the next BindUpdate rebind to a
++// different random port.
++func TestStdNetBindOpenReportsBoundPort(t *testing.T) {
++	t.Run("ephemeral", func(t *testing.T) {
++		b := NewStdNetBind()
++		fns, port, err := b.Open(0)
++		if err != nil {
++			t.Fatalf("Open(0): %v", err)
++		}
++		defer b.Close()
++		if len(fns) == 0 {
++			t.Fatal("Open(0) returned no receive functions")
++		}
++		if port == 0 {
++			t.Fatal("Open(0) bound a socket but reported port 0")
++		}
++	})
++
++	t.Run("explicit", func(t *testing.T) {
++		b := NewStdNetBind()
++		_, port, err := b.Open(0)
++		if err != nil {
++			t.Fatalf("Open(0): %v", err)
++		}
++		b.Close()
++
++		b2 := NewStdNetBind()
++		_, got, err := b2.Open(port)
++		if err != nil {
++			t.Fatalf("Open(%d): %v", port, err)
++		}
++		defer b2.Close()
++		if got != port {
++			t.Fatalf("Open(%d) reported port %d", port, got)
++		}
++	})
++}
