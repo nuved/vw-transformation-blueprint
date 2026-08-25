@@ -32,6 +32,8 @@ hops:
   # resolving a hostname here would put the relay's name in a plaintext DNS
   # query on exactly the network the chain is meant to hide from.
   - name: tehran
+    # This hop's packets cross the client's own Iranian network in the open.
+    transit: censored
     private_key: oEjkMoxbvhj1yuMI/0PfsGfEsxBwSIeoGRqb2Pr/u3Y=
     address:
       - 10.10.0.2/32
@@ -81,8 +83,17 @@ hops:
   # ordinary internet routing from Tehran's point of view; from the client's it
   # is unreachable except inside hop 0.
   #
-  # This hop needs an IPv6 address because the next hop's endpoint is IPv6.
+  # READ THIS BEFORE COPYING: hop 0 protects this hop's packets only as far as
+  # the Tehran relay. That relay decrypts them and forwards them onward as they
+  # are, so from Tehran to Germany these datagrams are on the wire in their own
+  # right — across the Iranian international gateway, the most heavily filtered
+  # segment of the entire path. Without a profile of its own this hop puts an
+  # unpadded 148-byte WireGuard handshake onto exactly that link.
+  # chain/exposure_test.go measures it.
+  #
+  # This hop also needs an IPv6 address because the next hop's endpoint is IPv6.
   - name: germany
+    transit: censored
     private_key: wNkkpkZJVKNC/+QlsDL89okmLuMRCcbgAIsdX2aVx00=
     address:
       - 10.20.0.2/32
@@ -103,17 +114,38 @@ hops:
       # the keepalives do not arrive on a metronome.
       persistent_keepalive: "20-30"
     awg:
-      # Inside hop 0's tunnel there is no observer to fool, so no padding and no
-      # junk here: both would cost bandwidth on the scarcest link in the chain.
-      # Randomised headers are free and are kept.
-      h1: "386082963"
-      h2: "842036236"
-      h3: "4056982171"
-      h4: "1122725033"
+      # `awg-chain genprofile light` — every countermeasure that costs no data
+      # MTU. S1-S3 pad the handshake, response and cookie messages only; they
+      # never touch a data packet, so hiding the 148/92-byte handshake pair on
+      # the international link is free. Header protection is left out because it
+      # requires S4 >= 12, and S4 is prepended to every transport packet: paying
+      # it here would drop the exit MTU below the 1280-byte IPv6 minimum.
+      jc: 5
+      jmin: 48
+      jmax: 158
+      s1: 68
+      s2: 73
+      s3: 16
+      h1: "2082665853"
+      h2: "1120311343"
+      h3: "3921956172"
+      h4: "1613128352"
+      i1: "<b 0x16030100e2><r 226>"
+      content_padding_addition: 0-64
+      rekey_after_time: 100-140
+      rekey_timeout: 4-7
+      keepalive_timeout: 8-13
 
   # ---------------------------------------------------------------- hop 2 ---
   # The machine at home, on its IPv6 address, reached through Germany.
+  #
+  # This hop's packets travel unwrapped from the German relay to your home ISP.
+  # That is German transit and your own ISP, not a censor — hence `trusted`, and
+  # headers only. If your home is itself on a filtered network, change this to
+  # `censored` and give it a `light` profile: it costs no MTU, only the junk
+  # packets' bandwidth, which has to cross both links below it.
   - name: home
+    transit: trusted
     private_key: 0FpnelRoX0I3GoKtDMoayvwIbEGaCdWAamYsDQ9uzks=
     address:
       - 10.30.0.2/32

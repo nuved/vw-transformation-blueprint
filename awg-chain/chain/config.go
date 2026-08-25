@@ -69,9 +69,39 @@ type HopConfig struct {
 	// Zero picks an ephemeral port, which is usually what you want.
 	ListenPort uint16 `yaml:"listen_port,omitempty"`
 
+	// Transit describes the network this hop's packets cross *in the open*:
+	// the segment from the relay below it — or from the client, for hop 0 — to
+	// this hop's own server.
+	//
+	// This is the field that is easy to get wrong, and getting it wrong is
+	// expensive. A hop's packets are protected by the hop below only until that
+	// relay decrypts them; from there to this hop's server they are on the wire
+	// in their own right, with nothing but this hop's own profile around them.
+	// For a chain leaving Iran that segment is the international link, which is
+	// the most heavily filtered part of the whole path.
+	//
+	// Defaults to TransitCensored, because assuming otherwise is the mistake.
+	Transit Transit `yaml:"transit,omitempty"`
+
 	Peer PeerConfig `yaml:"peer"`
 	AWG  AWGConfig  `yaml:"awg,omitempty"`
 }
+
+// Transit classifies the segment a hop's packets cross unwrapped.
+type Transit string
+
+const (
+	// TransitCensored means the segment is watched by a censor. The hop needs
+	// its own obfuscation; nothing below it will help there.
+	TransitCensored Transit = "censored"
+	// TransitWrapped means a separate server-to-server tunnel carries this
+	// segment end to end, so the hop's packets never appear on it unwrapped.
+	// Only claim this if such a tunnel actually exists between the two relays.
+	TransitWrapped Transit = "wrapped"
+	// TransitTrusted means the segment is not adversarial — typically the last
+	// leg, from a relay abroad to your own machine.
+	TransitTrusted Transit = "trusted"
+)
 
 // PeerConfig is the server this hop connects to.
 type PeerConfig struct {
@@ -169,6 +199,9 @@ func (c *Config) applyDefaults() {
 		if c.Hops[i].Peer.PersistentKeepalive == "" {
 			c.Hops[i].Peer.PersistentKeepalive = DefaultPersistentKeepalive
 		}
+		if c.Hops[i].Transit == "" {
+			c.Hops[i].Transit = TransitCensored
+		}
 	}
 	if c.Exit.Mode == "" {
 		c.Exit.Mode = ExitSOCKS5
@@ -249,6 +282,11 @@ func (h *HopConfig) validate() error {
 	}
 	if _, _, err := parseUintRange(h.Peer.PersistentKeepalive); err != nil {
 		return fmt.Errorf("peer.persistent_keepalive: %w", err)
+	}
+	switch h.Transit {
+	case TransitCensored, TransitWrapped, TransitTrusted:
+	default:
+		return fmt.Errorf("transit: %q is not one of censored, wrapped or trusted", h.Transit)
 	}
 	if len(h.Peer.AllowedIPs) == 0 {
 		return errors.New("peer.allowed_ips is required")

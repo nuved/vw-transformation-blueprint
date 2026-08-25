@@ -193,7 +193,8 @@ Implemented here, in `awg-chain`:
 | --- | --- |
 | Cascading tunnels with no routing-table dependency | `chain/bind.go`, `chain/chain.go` |
 | Endpoint resolution *through* the tunnel below, so the next server's hostname never reaches a local resolver | `chain/chain.go` |
-| Per-hop obfuscation profiles — heavy at the ingress, free-only inside | `chain/config.go`, `chain/profile.go` |
+| Per-hop obfuscation profiles, chosen by what each hop's own segment crosses | `chain/config.go`, `chain/profile.go` |
+| Per-segment exposure analysis, and a measurement of what a censor sees on each link | `chain/warnings.go`, `wireview/` |
 | MTU budgeting across hops, with startup failure instead of a black hole | `chain/mtu.go` |
 | Link-level validation (`allowed_ips` coverage, address families) | `chain/config.go` |
 | Per-deployment profile generation with the constraints above | `chain/profile.go` |
@@ -214,6 +215,24 @@ Not attempted, and why:
 - **UDP through the SOCKS5 exit.** `UDP ASSOCIATE` is unimplemented, so plain
   UDP DNS from applications will not traverse the proxy. Use remote DNS in the
   client, DNS-over-TCP, or a TUN exit.
+
+## A correction worth recording
+
+An earlier version of this document, and of the shipped example configuration,
+said that hops above the first need no obfuscation because their packets are
+already inside an encrypted tunnel.
+
+That is wrong, and wrong in the direction that matters. A hop is wrapped by the
+hop below it only until that relay decrypts; from there to its own server its
+datagrams are on the wire bare. For hop 1 of an Iran → Germany → home chain that
+stretch is the Iranian international gateway — a more hostile segment than the
+client's domestic link, not a safer one. An unprotected inner hop puts an
+unpadded 148-byte WireGuard handshake directly onto it.
+
+`chain/exposure_test.go` measures this, `chain/warnings.go` now reports it per
+segment, and [`THREAT-MODEL.md`](THREAT-MODEL.md) explains what to do about it.
+The fix costs no MTU: the parameters that hide the handshake — `S1`-`S3` and
+`H1`-`H4` — never touch a data packet.
 
 ## Operational notes for the Iran → Germany → home topology
 

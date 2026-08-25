@@ -26,6 +26,7 @@ import (
 	"github.com/nuved/awg-chain/chain"
 	"github.com/nuved/awg-chain/relay"
 	"github.com/nuved/awg-chain/socks5"
+	"github.com/nuved/awg-chain/wireview"
 	"golang.org/x/net/proxy"
 )
 
@@ -64,6 +65,27 @@ h3=171232788
 h4=4230431616
 `
 
+// Server-side obfuscation for the Iran -> Germany link. Hop 1's packets cross
+// that link unwrapped — the Tehran relay strips hop 0 and forwards them as they
+// are — so this hop needs a profile of its own. S1-S3 and H1-H4 cost no data
+// MTU, which is why the exit MTU is the same with them as without.
+const germanyServerAWG = `s1=68
+s2=73
+s3=16
+h1=2082665853
+h2=1120311343
+h3=3921956172
+h4=1613128352
+`
+
+// SegmentReport is what a censor watching one link would measure.
+type SegmentReport struct {
+	// Link names the stretch of network, e.g. `tehran -> germany`.
+	Link string
+	// Summary is what was observed on it.
+	Summary wireview.Summary
+}
+
 // Result describes what the demo observed.
 type Result struct {
 	// MTUPlan is the budget the chain resolved to.
@@ -80,6 +102,8 @@ type Result struct {
 	InTunnelHops []string
 	// ProxyAddr is where the SOCKS5 exit was published.
 	ProxyAddr string
+	// Segments reports, per link, what an observer on it would measure.
+	Segments []SegmentReport
 }
 
 // Run builds the topology, fetches the demo site through it, and narrates what
@@ -140,6 +164,7 @@ func Run(ctx context.Context, out io.Writer) (*Result, error) {
 		ListenPort: germanyPort,
 		Address:    []netip.Addr{germanyV6},
 		MTU:        germanyMTU,
+		AWG:        germanyServerAWG,
 		Peers: []relay.Peer{{
 			PublicKey:  keys["hop1"].Public,
 			AllowedIPs: []string{clientHop1.String() + "/128"},
@@ -197,7 +222,19 @@ func Run(ctx context.Context, out io.Writer) (*Result, error) {
 
 	cfg := clientConfig(keys, port)
 	logf("bringing the chain up")
-	ch, err := chain.Dial(ctx, cfg, chain.Options{HandshakeTimeout: 30 * time.Second})
+
+	// Tap every hop's transport. What a hop hands to its Bind is exactly what
+	// the relay below it will forward onto the next link, so these are the
+	// bytes a censor on that link would see.
+	observers := map[string]*wireview.Observer{}
+	ch, err := chain.Dial(ctx, cfg, chain.Options{
+		HandshakeTimeout: 30 * time.Second,
+		WrapBind: func(hop string, b conn.Bind) conn.Bind {
+			o := wireview.Wrap(b, 0)
+			observers[hop] = o
+			return o
+		},
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -208,7 +245,11 @@ func Run(ctx context.Context, out io.Writer) (*Result, error) {
 		// The bind type is the structural claim: only the first hop has a
 		// socket the host kernel knows about. The others cannot send a packet
 		// except through the hop below them.
-		switch h.Device.Bind().(type) {
+		bind := h.Device.Bind()
+		if u, ok := bind.(interface{ Unwrap() conn.Bind }); ok {
+			bind = u.Unwrap()
+		}
+		switch bind.(type) {
 		case *conn.StdNetBind:
 			res.HostSocketHops = append(res.HostSocketHops, h.Name)
 		case *chain.StackBind:
@@ -256,6 +297,26 @@ func Run(ctx context.Context, out io.Writer) (*Result, error) {
 	// demo exiting rather than anything wrong with the transfer.
 	client.CloseIdleConnections()
 
+	logf("")
+	logf("what an observer on each link would measure")
+	links := []string{"client -> tehran", "tehran -> germany", "germany -> home"}
+	for i, h := range ch.Hops() {
+		o := observers[h.Name]
+		if o == nil {
+			continue
+		}
+		sum := o.Summarise()
+		res.Segments = append(res.Segments, SegmentReport{Link: links[i], Summary: sum})
+
+		tell := "no"
+		if sum.WireGuardHandshakeSizes {
+			tell = fmt.Sprintf("YES — an unpadded %d or %d byte handshake",
+				wireview.HandshakeInitiationSize, wireview.HandshakeResponseSize)
+		}
+		logf("  %-18s %4d datagrams, WireGuard handshake sizes: %s",
+			links[i], sum.Packets, tell)
+	}
+
 	return res, nil
 }
 
@@ -267,6 +328,7 @@ func clientConfig(keys map[string]relay.Keypair, tehranPort uint16) *chain.Confi
 		Hops: []chain.HopConfig{
 			{
 				Name:       "tehran",
+				Transit:    chain.TransitCensored,
 				PrivateKey: keys["hop0"].Private,
 				Address:    []string{clientHop0.String() + "/32"},
 				Peer: chain.PeerConfig{
@@ -286,7 +348,11 @@ func clientConfig(keys map[string]relay.Keypair, tehranPort uint16) *chain.Confi
 				},
 			},
 			{
-				Name:       "germany",
+				Name: "germany",
+				// Hop 0 protects these packets only as far as the Tehran relay.
+				// From there to Germany they cross the Iranian international
+				// gateway bare, so this hop needs its own cover.
+				Transit:    chain.TransitCensored,
 				PrivateKey: keys["hop1"].Private,
 				Address:    []string{clientHop1.String() + "/128"},
 				Peer: chain.PeerConfig{
@@ -295,9 +361,21 @@ func clientConfig(keys map[string]relay.Keypair, tehranPort uint16) *chain.Confi
 					// Must cover the home machine's IPv6 address.
 					AllowedIPs: []string{"fd00:20::/64"},
 				},
+				AWG: chain.AWGConfig{
+					// `genprofile light`: no S4, so no data MTU is spent.
+					Jc: 5, Jmin: 48, Jmax: 158,
+					S1: 68, S2: 73, S3: 16,
+					H1: "2082665853", H2: "1120311343",
+					H3: "3921956172", H4: "1613128352",
+					I1:                     "<b 0x16030100e2><r 226>",
+					ContentPaddingAddition: "0-64",
+				},
 			},
 			{
-				Name:       "home",
+				Name: "home",
+				// Germany to your own machine: not a censored link. Left bare
+				// on purpose, so the report below shows the contrast.
+				Transit:    chain.TransitTrusted,
 				PrivateKey: keys["hop2"].Private,
 				Address:    []string{clientHop2.String() + "/32", clientHop2b.String() + "/128"},
 				DNS:        []string{homeAddr.String()},

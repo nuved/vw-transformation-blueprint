@@ -22,10 +22,9 @@ import (
 // H1-H4 and S1-S4, every user of that profile is identifiable by them. A
 // profile generated per deployment costs nothing and removes that.
 //
-// role selects how much cover the profile buys. Only the ingress hop — the one
-// whose packets a censor can actually see — needs the expensive parameters;
-// inner hops are already inside an encrypted tunnel and would pay MTU for
-// obfuscation nobody can observe.
+// role selects how much the profile is allowed to cost. The choice is made per
+// hop, by how hostile the segment that hop's packets cross is — and every hop
+// crosses one. See docs/THREAT-MODEL.md.
 func GenerateProfile(role ProfileRole) (AWGConfig, error) {
 	var a AWGConfig
 
@@ -35,95 +34,116 @@ func GenerateProfile(role ProfileRole) (AWGConfig, error) {
 	}
 	a.H1, a.H2, a.H3, a.H4 = h[0], h[1], h[2], h[3]
 
-	switch role {
-	case ProfileIngress:
-		// Padding wide enough for header protection, and chosen so that a
-		// padded handshake initiation and a padded handshake response still
-		// differ in length. Equal lengths would let an observer treat "two
-		// packets of the same unusual size" as the handshake pair, which is the
-		// signature the padding exists to hide.
-		s1, err := randInt(64, 128)
-		if err != nil {
-			return a, err
-		}
-		s2, err := nonCollidingS2(s1)
-		if err != nil {
-			return a, err
-		}
-		s3, err := randInt(16, 48)
-		if err != nil {
-			return a, err
-		}
-		// S4 is the only padding that costs data MTU: S1-S3 pad handshake and
-		// cookie messages, which are not carrying anyone's packets. Keep S4
-		// just above the 12 bytes header protection needs for its nonce, so a
-		// three-hop cascade still clears the 1280-byte IPv6 minimum.
-		s4, err := randInt(12, 24)
-		if err != nil {
-			return a, err
-		}
-		a.S1, a.S2, a.S3, a.S4 = s1, s2, s3, s4
-
-		key := make([]byte, 32)
-		if _, err := rand.Read(key); err != nil {
-			return a, fmt.Errorf("generate header protection key: %w", err)
-		}
-		a.HeaderProtectionKey = base64.StdEncoding.EncodeToString(key)
-
-		jc, err := randInt(4, 8)
-		if err != nil {
-			return a, err
-		}
-		jmin, err := randInt(32, 64)
-		if err != nil {
-			return a, err
-		}
-		jmax, err := randInt(jmin+16, jmin+128)
-		if err != nil {
-			return a, err
-		}
-		a.Jc, a.Jmin, a.Jmax = jc, jmin, jmax
-
-		a.ContentPaddingAddition = "0-64"
-
-		a.I1, err = fakeTLSClientHello()
-		if err != nil {
-			return a, err
-		}
-
-		// WireGuard's timers are as recognisable as its packets: a rekey every
-		// 120 seconds and a retry every 5 are a periodicity a classifier can
-		// lock onto without reading a single byte. AmneziaWG re-draws these
-		// from their range on every use, but only if a range is configured —
-		// the defaults are the fixed WireGuard constants.
-		a.RekeyAfterTime = "100-140"
-		a.RekeyTimeout = "4-7"
-		a.KeepaliveTimeout = "8-13"
-
-	case ProfileInner:
-		// An inner hop is already inside an encrypted tunnel: no observer can
-		// read its headers or measure its packets, so padding would buy nothing
-		// and cost MTU on every hop below it — which a cascade cannot spare.
-		// Randomised headers are kept because they are free, and they mean a
-		// server operator who can see inside one layer still cannot fingerprint
-		// the next by its constants.
-
-	default:
+	if role == ProfileMinimal {
+		// Randomised headers and nothing else. Correct only where the hop's
+		// packets are inside another tunnel for their entire journey — which
+		// means a server-to-server tunnel between the relays, not merely the
+		// hop below, whose protection ends the moment its relay decrypts.
+		return a, nil
+	}
+	if role != ProfileFull && role != ProfileLight {
 		return a, fmt.Errorf("chain: unknown profile role %q", role)
 	}
+
+	// S1-S3 pad the handshake, response and cookie messages. They are the most
+	// valuable parameters in the set and they are free: none of them touches a
+	// data packet, so none costs a byte of MTU. Unpadded, a WireGuard handshake
+	// is a 148-byte datagram followed by a 92-byte one, and that pair is
+	// recognisable however well the bytes inside them are disguised.
+	s1, err := randInt(64, 128)
+	if err != nil {
+		return a, err
+	}
+	s2, err := nonCollidingS2(s1)
+	if err != nil {
+		return a, err
+	}
+	s3, err := randInt(16, 48)
+	if err != nil {
+		return a, err
+	}
+	a.S1, a.S2, a.S3 = s1, s2, s3
+
+	// Junk and signature packets are separate datagrams, so they cost bandwidth
+	// but not MTU.
+	jc, err := randInt(4, 8)
+	if err != nil {
+		return a, err
+	}
+	jmin, err := randInt(32, 64)
+	if err != nil {
+		return a, err
+	}
+	jmax, err := randInt(jmin+16, jmin+128)
+	if err != nil {
+		return a, err
+	}
+	a.Jc, a.Jmin, a.Jmax = jc, jmin, jmax
+
+	a.I1, err = fakeTLSClientHello()
+	if err != nil {
+		return a, err
+	}
+
+	// Clamped to the device MTU in device/send.go, so it pads small packets up
+	// rather than pushing full-size packets over: free in MTU terms.
+	a.ContentPaddingAddition = "0-64"
+
+	// WireGuard's timers are as recognisable as its packets: a rekey every 120
+	// seconds and a retry every 5 are a periodicity a classifier can lock onto
+	// without reading a single byte. AmneziaWG re-draws these from their range
+	// on every use, but only if a range is configured — the defaults are the
+	// fixed WireGuard constants.
+	a.RekeyAfterTime = "100-140"
+	a.RekeyTimeout = "4-7"
+	a.KeepaliveTimeout = "8-13"
+
+	if role == ProfileLight {
+		return a, nil
+	}
+
+	// Header protection is the one countermeasure that costs data MTU: it uses
+	// the S1-S4 crypto padding as its nonce, so S4 — which is prepended to
+	// every transport packet — must be at least 12. Keep it near that floor so
+	// that a three-hop cascade still clears the 1280-byte IPv6 minimum.
+	s4, err := randInt(12, 20)
+	if err != nil {
+		return a, err
+	}
+	a.S4 = s4
+
+	key := make([]byte, 32)
+	if _, err := rand.Read(key); err != nil {
+		return a, fmt.Errorf("generate header protection key: %w", err)
+	}
+	a.HeaderProtectionKey = base64.StdEncoding.EncodeToString(key)
 
 	return a, nil
 }
 
-// ProfileRole selects how much obfuscation a generated profile buys.
+// ProfileRole selects how much a generated profile is allowed to cost.
 type ProfileRole string
 
 const (
-	// ProfileIngress is the hop whose traffic a censor can observe directly.
-	ProfileIngress ProfileRole = "ingress"
-	// ProfileInner is any hop that is already carried inside another tunnel.
-	ProfileInner ProfileRole = "inner"
+	// ProfileFull is every countermeasure, including header protection. It
+	// costs at least 12 bytes of data MTU on this hop and every hop above it.
+	// Use it on any hop whose packets cross a censored network in the open and
+	// whose MTU budget can carry it.
+	ProfileFull ProfileRole = "full"
+	// ProfileLight is every countermeasure that costs no data MTU: randomised
+	// headers, handshake padding, junk and signature packets, content padding
+	// and timing jitter. It gives up only header protection. Use it on a hop
+	// that crosses a censored network but cannot spare the MTU.
+	ProfileLight ProfileRole = "light"
+	// ProfileMinimal is randomised headers alone. Use it only where the hop's
+	// packets never travel unwrapped — that is, where a server-to-server tunnel
+	// carries the whole segment.
+	ProfileMinimal ProfileRole = "minimal"
 )
+
+// MTUCost reports the data MTU, in bytes per packet, that a profile costs the
+// hop it is applied to and every hop above it.
+func (a AWGConfig) MTUCost() int { return a.S4 }
 
 // ClientYAML renders the profile as the `awg:` block of a hop, indented to
 // paste straight into a chain config.

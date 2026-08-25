@@ -96,13 +96,18 @@ bringing the chain up
 GET http://demo.awgchain.internal/
   the hostname goes to the proxy as a name, not an address:
   it is resolved by 10.30.0.1:53, on the far side of three tunnels
+
+what an observer on each link would measure
+  client -> tehran       91 datagrams, WireGuard handshake sizes: no
+  tehran -> germany      82 datagrams, WireGuard handshake sizes: no
+  germany -> home        75 datagrams, WireGuard handshake sizes: YES - an unpadded 148 or 92 byte handshake
 200 OK
 
 hops with a socket on this host: 1 (tehran)
 hops that can only send through the hop below: 2 (germany, home)
 ```
 
-Three things are worth reading out of that output:
+Four things are worth reading out of that output:
 
 - **One host socket.** The demo inspects each hop's `conn.Bind` type. Exactly
   one is a `conn.StdNetBind`; the other two are `chain.StackBind` and cannot
@@ -113,6 +118,12 @@ Three things are worth reading out of that output:
   cannot have happened locally.
 - **256 KB also crossed it**, over a 1284-byte exit MTU — so the MTU budget
   holds for real traffic, not just handshakes.
+- **Each link is measured separately.** The demo taps every hop's transport and
+  reports what a censor on that link would see. The last hop is deliberately
+  left bare, and the report catches it: 148 and 92 bytes are WireGuard's
+  unpadded handshake, a fingerprint of *length* that no byte-level obfuscation
+  removes. That is why every hop needs a profile for its own segment — see
+  [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md).
 
 It is a demonstration, not a deployment: all four parties run in one process and
 the "public" addresses are private ranges on loopback. What is real is the code
@@ -137,8 +148,11 @@ error:
   small packets flow, and only large responses vanish.
 - **Fragmented junk.** Junk packets larger than the path MTU get IP-fragmented,
   and fragmented UDP is itself a DPI signal — the opposite of what junk is for.
-- **Obfuscation in the wrong place.** Junk and signature packets on an inner hop
-  are invisible to any censor and cost bandwidth on the chain's scarcest link.
+- **An exposed hop with no profile.** A hop above the first is protected by the
+  hop below only until that relay decrypts; across its own segment its packets
+  are bare. A hop with no `s1`/`s2` puts an unpadded 148-byte WireGuard
+  handshake onto that link — for hop 1 of an Iranian chain, onto the
+  international gateway. `check` says so, and names the link.
 
 ```
 $ awg-chain check examples/iran-germany-home.yaml
@@ -158,6 +172,8 @@ exit MTU: 1284
 | `chain/config.go` | Config, and the link-level validation that turns silent hangs into errors. |
 | `chain/mtu.go` | The per-hop MTU budget, derived from the wire format. |
 | `chain/profile.go` | Per-deployment obfuscation profile generation. |
+| `chain/warnings.go` | Per-segment exposure checks: which hop is naked on which link. |
+| `wireview/` | Records what a censor watching one segment would actually measure. |
 | `socks5/` | The default exit: a CONNECT proxy that fails closed. |
 | `relay/` | The server side of a hop, in process — on a host socket or inside another relay's tunnel. |
 | `demo/` | The whole topology plus a website, so the path can be seen working. |
@@ -196,6 +212,9 @@ fixes it and adds a regression test. It applies cleanly to
 
 ## Further reading
 
+- [`docs/THREAT-MODEL.md`](docs/THREAT-MODEL.md) — what each segment of the
+  chain exposes, who is watching it, and which hop's profile protects it. Read
+  this before choosing profiles; the intuitive answer is wrong.
 - [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md) — what else is worth changing
   in AmneziaWG, and what this project deliberately does not attempt.
 - [`docs/EXIT-MODES.md`](docs/EXIT-MODES.md) — SOCKS5 versus TUN, and the

@@ -29,8 +29,11 @@ Usage:
   awg-chain check <config.yaml>   validate the config and print the MTU budget
   awg-chain genkey                print a new private key
   awg-chain pubkey                read a private key on stdin, print its public key
-  awg-chain genprofile [ingress|inner]
-                                  print a fresh obfuscation profile
+  awg-chain genprofile [full|light|minimal]
+                                  print a fresh obfuscation profile.
+                                  full    every countermeasure; costs >=12 B of MTU
+                                  light   everything that costs no MTU
+                                  minimal headers only; only for a wrapped segment
 
 Set LOG_LEVEL=debug for per-packet device logging.
 `
@@ -207,7 +210,7 @@ func pubkey() error {
 }
 
 func genprofile(args []string) error {
-	role := chain.ProfileIngress
+	role := chain.ProfileFull
 	if len(args) > 0 {
 		role = chain.ProfileRole(args[0])
 	}

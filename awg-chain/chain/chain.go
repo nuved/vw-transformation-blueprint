@@ -37,6 +37,16 @@ type Options struct {
 	// Resolver resolves hop 0's endpoint on the host network. Defaults to
 	// net.DefaultResolver.
 	Resolver *net.Resolver
+
+	// WrapBind, if set, is called with each hop's transport before the device
+	// is built, and may return a replacement.
+	//
+	// It exists so that what a hop actually puts on the wire can be inspected.
+	// That is not a curiosity: every hop's packets travel unwrapped across the
+	// segment between the relay below it and its own server, so "what would a
+	// censor watching that segment see?" is a question with a concrete,
+	// byte-level answer. See docs/THREAT-MODEL.md.
+	WrapBind func(hop string, b conn.Bind) conn.Bind
 }
 
 // Hop is one live link of a running chain.
@@ -127,7 +137,7 @@ func Dial(ctx context.Context, cfg *Config, opts Options) (c *Chain, err error) 
 				hc.Name, outerMTU, overhead)
 		}
 
-		hop, err := c.buildHop(hc, endpoint, mtu, isLast)
+		hop, err := c.buildHop(hc, endpoint, mtu, isLast, opts.WrapBind)
 		if err != nil {
 			return nil, err
 		}
@@ -165,7 +175,7 @@ func Dial(ctx context.Context, cfg *Config, opts Options) (c *Chain, err error) 
 }
 
 // buildHop creates one hop's TUN, Bind and Device and brings it up.
-func (c *Chain) buildHop(hc *HopConfig, endpoint netip.AddrPort, mtu int, isLast bool) (*Hop, error) {
+func (c *Chain) buildHop(hc *HopConfig, endpoint netip.AddrPort, mtu int, isLast bool, wrapBind func(string, conn.Bind) conn.Bind) (*Hop, error) {
 	addrs, err := hc.addresses()
 	if err != nil {
 		return nil, fmt.Errorf("chain: hop %q: %w", hc.Name, err)
@@ -196,6 +206,11 @@ func (c *Chain) buildHop(hc *HopConfig, endpoint netip.AddrPort, mtu int, isLast
 	if err != nil {
 		hop.tunDev.Close()
 		return nil, err
+	}
+	if wrapBind != nil {
+		if wrapped := wrapBind(hc.Name, bind); wrapped != nil {
+			bind = wrapped
+		}
 	}
 
 	hop.Device = device.NewDevice(hop.tunDev, bind, c.log)
